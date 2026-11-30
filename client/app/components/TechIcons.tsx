@@ -19,7 +19,8 @@ import {
   SiPrometheus,
   SiGrafana,
   SiGooglecloud,
-  SiKubernetes
+  SiKubernetes,
+  SiGit
 } from 'react-icons/si';
 
 export function TechIcon({ name, className = "w-3.5 h-3.5" }: { name: string; className?: string }) {
@@ -35,6 +36,8 @@ export function TechIcon({ name, className = "w-3.5 h-3.5" }: { name: string; cl
       return <SiNodedotjs className={className} style={{ color: '#5FA04E' }} />;
     case 'express':
       return <SiExpress className={className} />;
+    case 'git':
+      return <SiGit className={className} style={{ color: '#F05032' }} />;
     case 'mongo':
     case 'mongodb':
       return <SiMongodb className={className} style={{ color: '#47A248' }} />;

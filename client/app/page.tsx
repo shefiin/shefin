@@ -90,46 +90,36 @@ const defaultProfile: ProfileData = {
 };
 
 const defaultTechStack: TechItem[] = [
-  { name: 'Node.js', iconKey: 'node' },
-  { name: 'Express', iconKey: 'express' },
-  { name: 'MongoDB', iconKey: 'mongodb' },
-  { name: 'PostgreSQL', iconKey: 'postgres' },
-  { name: 'JavaScript', iconKey: 'javascript' },
   { name: 'TypeScript', iconKey: 'typescript' },
+  { name: 'JavaScript', iconKey: 'javascript' },
+  { name: 'Node.js', iconKey: 'nodejs' },
+  { name: 'Express.js', iconKey: 'express' },
   { name: 'Next.js', iconKey: 'nextjs' },
   { name: 'React', iconKey: 'react' },
-  { name: 'Docker', iconKey: 'docker' },
-  { name: 'HTML5', iconKey: 'html' },
-  { name: 'CSS3', iconKey: 'css' },
-  { name: 'Tailwind', iconKey: 'tailwind' },
-  { name: 'Supabase', iconKey: 'supabase' },
-  { name: 'RabbitMQ', iconKey: 'rabbitmq' },
-  { name: 'Kafka', iconKey: 'kafka' },
+  { name: 'PostgreSQL', iconKey: 'postgresql' },
+  { name: 'MongoDB', iconKey: 'mongodb' },
   { name: 'Redis', iconKey: 'redis' },
+  { name: 'Docker', iconKey: 'docker' },
+  { name: 'Tailwind CSS', iconKey: 'tailwindcss' },
+  { name: 'Git', iconKey: 'git' },
 ];
 
 const defaultProjects: Project[] = [
   {
     title: 'CureHome — Telehealth platform',
     description: 'Production-ready distributed telehealth platform engineered for high availability, secure medical consultations, and real-time clinical workflows.',
-    status: 'Active',
+    status: 'Ongoing',
     iconKey: 'curehome',
     link: 'https://github.com/shefiin/telehealth',
     sourceCode: 'https://github.com/shefiin/telehealth',
     tags: [
-      'Typescript',
-      'react',
-      'gRPC',
-      'nats',
-      'docker sandbox',
-      'postgres',
-      'mongodb',
-      'redis',
-      'prometheus',
-      'grafana',
-      'aws',
-      'gcp',
-      'kubernetes',
+      'TypeScript',
+      'PostgreSQL',
+      'Express',
+      'Next.js',
+      'Node.js',
+      'Redis',
+      'Docker',
     ],
     bullets: [
       'Architected distributed microservices communicating via gRPC (Protobuf) for sub-millisecond inter-service RPCs and NATS JetStream for asynchronous pub/sub medical event streams and notification pipelines.',
@@ -148,22 +138,6 @@ const defaultPosts: BlogPost[] = [
     date: 'Nov 2026',
     readTime: '6 min read',
     tags: ['Distributed Systems', 'MongoDB', 'Node.js'],
-  },
-  {
-    title: 'Fullstack Architecture: Why Next.js and Express Complement Each Other',
-    slug: 'fullstack-architecture-nextjs-express',
-    description: 'How decoupling Edge UI rendering from dedicated compute backend workers creates resilient, maintainable production environments.',
-    date: 'Oct 2026',
-    readTime: '5 min read',
-    tags: ['Next.js', 'Express', 'System Design'],
-  },
-  {
-    title: 'Building Microservices Without Over-Engineering',
-    slug: 'building-microservices-without-over-engineering',
-    description: 'A pragmatic software engineer\'s perspective on when to break monoliths, managing data boundaries, and event-driven communication.',
-    date: 'Aug 2026',
-    readTime: '4 min read',
-    tags: ['Architecture', 'APIs', 'Engineering'],
   },
 ];
 
@@ -373,9 +347,17 @@ export default function Home() {
               >
                 {/* Title & Source Code Link Below */}
                 <div>
-                  <h3 className="text-[13.5px] font-mono font-semibold text-neutral-900">
-                    {project.title}
-                  </h3>
+                  <div className="flex items-center gap-2 flex-wrap">
+                    <h3 className="text-[13.5px] font-mono font-semibold text-neutral-900">
+                      {project.title}
+                    </h3>
+                    {project.status && (
+                      <span className="inline-flex items-center gap-1.5 text-[10px] font-mono px-2 py-[1px] rounded-full bg-amber-50 text-amber-800 border border-amber-200/70">
+                        <span className="w-1.5 h-1.5 rounded-full bg-amber-500 animate-pulse" />
+                        {project.status}
+                      </span>
+                    )}
+                  </div>
 
                   {project.sourceCode && (
                     <div className="mt-1">
