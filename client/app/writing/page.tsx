@@ -31,41 +31,7 @@ interface BlogPost {
   published?: boolean;
 }
 
-const fallbackPosts: BlogPost[] = [
-  {
-    _id: '1',
-    title: 'Designing Scalable Distributed Systems with Node.js & MongoDB',
-    slug: 'designing-scalable-distributed-systems-nodejs-mongodb',
-    description: 'Deep dive into idempotency, distributed locks, database indexing strategies, and failure isolation patterns in high-throughput services.',
-    date: 'Nov 2026',
-    readTime: '6 min read',
-    tags: ['Distributed Systems', 'MongoDB', 'Node.js', 'Redis'],
-    project: 'CureHome — Telehealth platform',
-    seriesOrder: 1,
-  },
-  {
-    _id: '2',
-    title: 'Fullstack Architecture with Next.js & Express',
-    slug: 'fullstack-architecture-nextjs-express',
-    description: 'Clean separation of concerns: Next.js frontend orchestrating Server Components and a resilient Express microservice tier.',
-    date: 'Oct 2026',
-    readTime: '5 min read',
-    tags: ['Next.js', 'Express', 'Architecture', 'TypeScript'],
-    project: 'CureHome — Telehealth platform',
-    seriesOrder: 2,
-  },
-  {
-    _id: '3',
-    title: 'Building Microservices Without Over-Engineering',
-    slug: 'building-microservices-without-over-engineering',
-    description: 'A pragmatic software engineer\'s perspective on when to break monoliths, managing data boundaries, and event-driven communication.',
-    date: 'Aug 2026',
-    readTime: '4 min read',
-    tags: ['Architecture', 'APIs', 'Engineering'],
-    project: '',
-    seriesOrder: 0,
-  },
-];
+const fallbackPosts: BlogPost[] = [];
 
 function WritingsList() {
   const searchParams = useSearchParams();

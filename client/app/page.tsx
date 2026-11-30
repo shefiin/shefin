@@ -130,16 +130,7 @@ const defaultProjects: Project[] = [
   },
 ];
 
-const defaultPosts: BlogPost[] = [
-  {
-    title: 'Designing Scalable Distributed Systems with Node.js & MongoDB',
-    slug: 'designing-scalable-distributed-systems-nodejs-mongodb',
-    description: 'Deep dive into idempotency, distributed locks, database indexing strategies, and failure isolation patterns in high-throughput services.',
-    date: 'Nov 2026',
-    readTime: '6 min read',
-    tags: ['Distributed Systems', 'MongoDB', 'Node.js'],
-  },
-];
+const defaultPosts: BlogPost[] = [];
 
 export default function Home() {
   const [profile, setProfile] = useState<ProfileData>(defaultProfile);
@@ -305,8 +296,10 @@ export default function Home() {
           <p className="text-xs font-medium text-neutral-800">
             Software engineer
           </p>
-          <p className="text-[11.5px] text-neutral-500">
-            Building, breaking, and writing about it · Open to my first role
+          <p className="text-[11.5px] text-neutral-500 flex flex-col sm:flex-row sm:items-center sm:gap-1.5">
+            <span>Building, breaking, and writing about it</span>
+            <span className="hidden sm:inline">·</span>
+            <span>Open to my first role</span>
           </p>
         </div>
 
@@ -330,15 +323,13 @@ export default function Home() {
                   <span>{item.platform}</span>
                 </a>
               ))}
-            <a
-              href={profile.resumeUrl || profile.cvUrl || '/Resume'}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 px-1.5 py-[1.5px] rounded-lg border border-neutral-200/80 bg-neutral-50/60 hover:bg-neutral-100/90 text-[12px] font-mono text-neutral-800 transition-colors shrink-0"
+            <button
+              type="button"
+              className="inline-flex items-center gap-1.5 px-1.5 py-[1.5px] rounded-lg border border-neutral-200/80 bg-neutral-50/60 hover:bg-neutral-100/90 text-[12px] font-mono text-neutral-800 transition-colors shrink-0 cursor-pointer"
             >
               <FileText className="w-3.5 h-3.5 text-neutral-700" />
               <span>Resume</span>
-            </a>
+            </button>
           </div>
         </section>
 

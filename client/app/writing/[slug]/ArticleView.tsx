@@ -387,8 +387,8 @@ function MarkdownBody({ content, onOpenImage }: { content: string; onOpenImage?:
 }
 
 export default function ArticleView({ slug }: { slug: string }) {
-  const initialPost = fallbackPosts[slug] || fallbackPosts['designing-scalable-distributed-systems-nodejs-mongodb'];
-  const [post, setPost] = useState<BlogPostData>(initialPost);
+  const [post, setPost] = useState<BlogPostData | null>(null);
+  const [loading, setLoading] = useState(true);
   const [lightboxImage, setLightboxImage] = useState<{ src: string; caption?: string } | null>(null);
 
   useEffect(() => {
@@ -399,8 +399,36 @@ export default function ArticleView({ slug }: { slug: string }) {
           setPost(data);
         }
       })
-      .catch(() => {});
+      .catch(() => {})
+      .finally(() => setLoading(false));
   }, [slug]);
+
+  if (loading) {
+    return (
+      <div className="min-h-screen bg-white text-neutral-900 font-mono py-16 px-6 sm:px-8">
+        <main className="max-w-[620px] mx-auto text-xs text-neutral-400">
+          Loading...
+        </main>
+      </div>
+    );
+  }
+
+  if (!post) {
+    return (
+      <div className="min-h-screen bg-white text-neutral-900 font-mono py-16 px-6 sm:px-8">
+        <main className="max-w-[620px] mx-auto">
+          <Link
+            href="/writing"
+            className="inline-flex items-center gap-1.5 text-xs font-mono text-neutral-400 hover:text-neutral-900 transition-colors mb-8"
+          >
+            <ArrowLeft className="w-3.5 h-3.5" />
+            <span>All Writings</span>
+          </Link>
+          <p className="text-xs text-neutral-500">Article not found.</p>
+        </main>
+      </div>
+    );
+  }
 
   return (
     <div className="min-h-screen bg-white text-neutral-900 font-mono py-16 px-6 sm:px-8 selection:bg-amber-100">
