@@ -294,12 +294,21 @@ export default function Home() {
         </div>
 
         {/* Greeting & Name */}
-        <h1 className="text-[26px] font-sans font-bold tracking-tight text-neutral-900 mb-6 leading-tight flex items-baseline gap-1.5 flex-wrap">
+        <h1 className="text-[26px] font-sans font-bold tracking-tight text-neutral-900 mb-2.5 leading-tight flex items-baseline gap-1.5 flex-wrap">
           <span>Hey, I&apos;m</span>
           <span className="text-[#d97706] border-b-2 border-[#f59e0b] pb-0.5">
             {(profile.highlightWord || 'Shefin').replace(/!+$/, '')}
           </span>
         </h1>
+
+        <div className="mb-6 space-y-1 font-mono">
+          <p className="text-xs font-medium text-neutral-800">
+            Software engineer
+          </p>
+          <p className="text-[11.5px] text-neutral-500">
+            Building, breaking, and writing about it · Open to my first role
+          </p>
+        </div>
 
         {/* FIND ME ON (Directly after Hey Shefin) */}
         <section className="mb-9">
