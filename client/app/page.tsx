@@ -315,7 +315,7 @@ export default function Home() {
                   href={item.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 px-2 py-1 rounded-lg border border-neutral-200/80 bg-neutral-50/60 hover:bg-neutral-100/90 text-[12px] font-mono text-neutral-800 transition-colors shrink-0"
+                  className="inline-flex items-center gap-1.5 px-1.5 py-[1.5px] rounded-lg border border-neutral-200/80 bg-neutral-50/60 hover:bg-neutral-100/90 text-[12px] font-mono text-neutral-800 transition-colors shrink-0"
                 >
                   <SocialIcon platform={item.platform} className="w-3.5 h-3.5" />
                   <span>{item.platform}</span>
@@ -325,7 +325,7 @@ export default function Home() {
               href={profile.resumeUrl || profile.cvUrl || '/Resume'}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 px-2 py-1 rounded-lg border border-neutral-200/80 bg-neutral-50/60 hover:bg-neutral-100/90 text-[12px] font-mono text-neutral-800 transition-colors shrink-0"
+              className="inline-flex items-center gap-1.5 px-1.5 py-[1.5px] rounded-lg border border-neutral-200/80 bg-neutral-50/60 hover:bg-neutral-100/90 text-[12px] font-mono text-neutral-800 transition-colors shrink-0"
             >
               <FileText className="w-3.5 h-3.5 text-neutral-700" />
               <span>Resume</span>
