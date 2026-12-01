@@ -122,10 +122,10 @@ const defaultProjects: Project[] = [
       'Docker',
     ],
     bullets: [
-      'Architected distributed microservices communicating via gRPC (Protobuf) for sub-millisecond inter-service RPCs and NATS JetStream for asynchronous pub/sub medical event streams and notification pipelines.',
-      'Engineered secure multi-tenant Docker sandboxes with isolated Linux namespaces and resource limits to safely execute automated diagnostic triage algorithms without host contamination.',
-      'Implemented a polyglot persistence tier pairing PostgreSQL for ACID-guaranteed patient health records (EHR) and financial billing with MongoDB for unstructured clinical notes, backed by Redis for sub-10ms session caching and distributed locking.',
-      'Orchestrated containerized deployments via Kubernetes (K8s) across AWS and GCP, instrumenting Prometheus metrics scrapers and Grafana dashboards for real-time latency monitoring, health alerting, and SLO tracking.',
+      'Architected a layered modular backend (domain, application, infrastructure, presentation) in TypeScript and Express, enforcing dependency boundaries and circular-dependency detection with Dependency Cruiser, and unit-testing identity use cases against in-memory repository implementations so business logic runs without a live database.',
+      'Engineered reliable asynchronous processing with the Transactional Outbox Pattern on PostgreSQL, committing business changes and outbox events in one ACID transaction, and distributing work across competing background workers using FOR UPDATE SKIP LOCKED with bounded retry handling.',
+      'Implemented a Redis-backed protection tier: distributed rate limiting (Token Bucket via atomic Lua scripts) coordinated across application instances, and idempotency middleware that makes registration safe to retry without creating duplicate accounts.',
+      'Built secure identity infrastructure with scrypt password hashing, hashed verification tokens, JWT access tokens, persisted refresh-token sessions, and atomic failed-login tracking with time-based account lockout, backed by foreign keys, unique indexes, UUIDs, and connection pooling, and run locally through Docker Compose (PostgreSQL, Redis, Mailpit).',
     ],
   },
 ];
