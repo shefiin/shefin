@@ -323,13 +323,15 @@ export default function Home() {
                   <span>{item.platform}</span>
                 </a>
               ))}
-            <button
-              type="button"
-              className="inline-flex items-center gap-1.5 px-1.5 py-[1.5px] rounded-lg border border-neutral-200/80 bg-neutral-50/60 hover:bg-neutral-100/90 text-[12px] font-mono text-neutral-800 transition-colors shrink-0 cursor-pointer"
+            <a
+              href={profile.resumeUrl || profile.cvUrl || '/resume.pdf'}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 px-1.5 py-[1.5px] rounded-lg border border-neutral-200/80 bg-neutral-50/60 hover:bg-neutral-100/90 text-[12px] font-mono text-neutral-800 transition-colors shrink-0"
             >
               <FileText className="w-3.5 h-3.5 text-neutral-700" />
               <span>Resume</span>
-            </button>
+            </a>
           </div>
         </section>
 
