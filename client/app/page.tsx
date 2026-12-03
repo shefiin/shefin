@@ -80,7 +80,7 @@ const defaultProfile: ProfileData = {
   cvUrl: '/Resume',
   resumeUrl: '/Resume',
   socials: [
-    { platform: 'LinkedIn', url: 'https://www.linkedin.com/in/shefin-kp/', iconKey: 'linkedin' },
+    { platform: 'LinkedIn', url: 'https://www.linkedin.com/in/shefinkp/', iconKey: 'linkedin' },
     { platform: 'GitHub', url: 'https://github.com/shefiin', iconKey: 'github' },
     { platform: 'X', url: 'https://x.com/shefinkp_', iconKey: 'twitter' },
     { platform: 'Threads', url: 'https://www.threads.net/@shefiiney', iconKey: 'threads' },
@@ -618,7 +618,7 @@ export default function Home() {
             <p>
               Or via{' '}
               <a
-                href="https://www.linkedin.com/in/shefin-kp/"
+                href="https://www.linkedin.com/in/shefinkp/"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="text-neutral-900 border-b-2 border-amber-400/90 hover:border-amber-500 pb-0.5 transition font-medium cursor-pointer"
