@@ -83,7 +83,7 @@ const defaultProfile: ProfileData = {
     { platform: 'LinkedIn', url: 'https://www.linkedin.com/in/shefinkp/', iconKey: 'linkedin' },
     { platform: 'GitHub', url: 'https://github.com/shefiin', iconKey: 'github' },
     { platform: 'X', url: 'https://x.com/shefinkp_', iconKey: 'twitter' },
-    { platform: 'Threads', url: 'https://www.threads.net/@shefiiney', iconKey: 'threads' },
+    { platform: 'Medium', url: 'https://medium.com/@shefinptr', iconKey: 'medium' },
     { platform: 'Bluesky', url: 'https://bsky.app/profile/shefiin.bsky.social', iconKey: 'bluesky' },
     { platform: 'Substack', url: 'https://substack.com/@shefin204168', iconKey: 'substack' },
   ],

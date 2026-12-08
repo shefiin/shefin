@@ -208,7 +208,7 @@ function MarkdownBody({ content, onOpenImage }: { content: string; onOpenImage?:
                 <span>{codeLang}</span>
               </div>
             )}
-            <pre className="p-4 font-mono text-[12.5px] leading-relaxed overflow-x-auto text-neutral-200">
+            <pre className="p-4 font-mono text-[13px] leading-relaxed overflow-x-auto text-neutral-200">
               <code>{codeLines.join('\n')}</code>
             </pre>
           </div>
@@ -231,7 +231,7 @@ function MarkdownBody({ content, onOpenImage }: { content: string; onOpenImage?:
     // Heading 3
     if (line.startsWith('### ')) {
       elements.push(
-        <h3 key={`h3-${i}`} className="text-base font-sans font-bold text-neutral-900 tracking-tight mt-8 mb-2.5">
+        <h3 key={`h3-${i}`} className="text-[17px] font-sans font-bold text-neutral-900 tracking-tight mt-8 mb-2.5">
           {line.replace('### ', '')}
         </h3>
       );
@@ -241,7 +241,7 @@ function MarkdownBody({ content, onOpenImage }: { content: string; onOpenImage?:
     // Heading 2
     if (line.startsWith('## ')) {
       elements.push(
-        <h2 key={`h2-${i}`} className="text-lg font-sans font-bold text-neutral-900 tracking-tight mt-9 mb-3">
+        <h2 key={`h2-${i}`} className="text-xl font-sans font-bold text-neutral-900 tracking-tight mt-9 mb-3">
           {line.replace('## ', '')}
         </h2>
       );
@@ -351,7 +351,7 @@ function MarkdownBody({ content, onOpenImage }: { content: string; onOpenImage?:
     // Bullet list item
     if (line.startsWith('- ') || line.startsWith('* ')) {
       elements.push(
-        <li key={`li-${i}`} className="text-[13.5px] font-sans text-neutral-700 leading-relaxed ml-4 list-disc mb-1.5">
+        <li key={`li-${i}`} className="text-[15px] font-sans text-neutral-700 leading-[1.7] ml-4 list-disc mb-1.5">
           {formatInlineText(line.substring(2))}
         </li>
       );
@@ -362,7 +362,7 @@ function MarkdownBody({ content, onOpenImage }: { content: string; onOpenImage?:
     const numMatch = line.match(/^(\d+)\.\s+(.*)/);
     if (numMatch) {
       elements.push(
-        <div key={`num-${i}`} className="text-[13.5px] font-sans text-neutral-700 leading-relaxed ml-2 mb-2 flex items-start gap-2">
+        <div key={`num-${i}`} className="text-[15px] font-sans text-neutral-700 leading-[1.7] ml-2 mb-2 flex items-start gap-2">
           <span className="font-mono text-neutral-400 shrink-0">{numMatch[1]}.</span>
           <div>{formatInlineText(numMatch[2])}</div>
         </div>
@@ -377,7 +377,7 @@ function MarkdownBody({ content, onOpenImage }: { content: string; onOpenImage?:
 
     // Paragraph
     elements.push(
-      <p key={`p-${i}`} className="text-[14px] font-sans text-neutral-700 leading-relaxed mb-4">
+      <p key={`p-${i}`} className="text-[15.5px] font-sans text-neutral-700 leading-[1.75] mb-4">
         {formatInlineText(line)}
       </p>
     );
@@ -399,7 +399,7 @@ export default function ArticleView({ slug }: { slug: string }) {
           setPost(data);
         }
       })
-      .catch(() => {})
+      .catch(() => { })
       .finally(() => setLoading(false));
   }, [slug]);
 
@@ -483,11 +483,11 @@ export default function ArticleView({ slug }: { slug: string }) {
             </span>
           </div>
 
-          <h1 className="text-2xl sm:text-[26px] font-sans font-bold text-neutral-900 tracking-tight leading-snug mb-3">
+          <h1 className="text-2xl sm:text-[28px] font-sans font-bold text-neutral-900 tracking-tight leading-snug mb-3">
             {post.title}
           </h1>
 
-          <p className="text-[13.5px] font-mono text-neutral-500 leading-relaxed mb-4">
+          <p className="text-[14.5px] font-mono text-neutral-500 leading-relaxed mb-4">
             {post.description}
           </p>
 
@@ -512,7 +512,7 @@ export default function ArticleView({ slug }: { slug: string }) {
         <article>
           {post.content && post.content.trim().startsWith('<') ? (
             <div
-              className="article-body prose-custom text-[14.5px] font-sans text-neutral-800 leading-relaxed"
+              className="article-body prose-custom text-[15.5px] font-sans text-neutral-800 leading-relaxed"
               dangerouslySetInnerHTML={{ __html: DOMPurify.sanitize(post.content) }}
             />
           ) : (
