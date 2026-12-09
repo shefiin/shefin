@@ -21,6 +21,10 @@ const adminSchema = new mongoose.Schema({
     type: String,
     default: 'admin',
   },
+  tokenVersion: {
+    type: Number,
+    default: 0,
+  },
 }, { timestamps: true });
 
 module.exports = mongoose.model('Admin', adminSchema);

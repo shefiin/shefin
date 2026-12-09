@@ -16,7 +16,9 @@ import {
   LogOut,
   CheckCircle,
   AlertCircle,
-  X
+  X,
+  Eye,
+  EyeOff
 } from 'lucide-react';
 import {
   clearAdminAuth,
@@ -35,6 +37,7 @@ interface BlogPost {
   tags?: string[];
   project?: string;
   seriesOrder?: number;
+  published?: boolean;
   content?: string;
   createdAt?: string;
 }
@@ -71,7 +74,9 @@ export default function ProfilePage() {
   const fetchPosts = async () => {
     setLoadingPosts(true);
     try {
-      const res = await fetch(`${API_BASE_URL}/api/posts`);
+      const res = await fetch(`${API_BASE_URL}/api/admin/posts`, {
+        credentials: 'include',
+      });
       if (res.ok) {
         const data = await res.json();
         if (Array.isArray(data)) {
@@ -82,6 +87,32 @@ export default function ProfilePage() {
       console.error(err);
     } finally {
       setLoadingPosts(false);
+    }
+  };
+
+  const handleToggleVisibility = async (post: BlogPost) => {
+    const nextPublished = !(post.published ?? true);
+    try {
+      const res = await fetch(`${API_BASE_URL}/api/posts/${post._id}`, {
+        method: 'PUT',
+        credentials: 'include',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ published: nextPublished }),
+      });
+
+      if (res.status === 401) {
+        clearAdminAuth();
+        router.replace('/login');
+        return;
+      }
+
+      if (res.ok) {
+        setPosts((prev) =>
+          prev.map((p) => (p._id === post._id ? { ...p, published: nextPublished } : p))
+        );
+      }
+    } catch (err) {
+      console.error(err);
     }
   };
 
@@ -271,6 +302,11 @@ export default function ProfilePage() {
                         <Clock className="w-3 h-3" />
                         {post.readTime}
                       </span>
+                      {post.published === false && (
+                        <span className="px-1.5 py-[0.5px] rounded bg-neutral-200/80 text-neutral-700 font-semibold">
+                          Hidden
+                        </span>
+                      )}
                     </div>
 
                     <Link
@@ -285,8 +321,25 @@ export default function ProfilePage() {
                     </p>
                   </div>
 
-                  {/* Actions: View, Edit & Delete */}
+                  {/* Actions: Hide/Unhide, View, Edit & Delete */}
                   <div className="flex items-center gap-1 shrink-0 pt-0.5">
+                    <button
+                      type="button"
+                      onClick={() => handleToggleVisibility(post)}
+                      title={post.published === false ? 'Unhide Article' : 'Hide Article'}
+                      className={`p-1.5 rounded-lg transition ${
+                        post.published === false
+                          ? 'text-amber-600 hover:text-amber-800 hover:bg-amber-50'
+                          : 'text-neutral-400 hover:text-neutral-800 hover:bg-neutral-100'
+                      }`}
+                    >
+                      {post.published === false ? (
+                        <EyeOff className="w-3.5 h-3.5" />
+                      ) : (
+                        <Eye className="w-3.5 h-3.5" />
+                      )}
+                    </button>
+
                     <Link
                       href={`/writing/${post.slug || post._id}`}
                       title="View Article"

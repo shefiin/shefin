@@ -57,6 +57,8 @@ const contactLimiter = rateLimit({
 
 const allowedOrigins = [
   process.env.CLIENT_URL,
+  process.env.VERCEL_URL ? `https://${process.env.VERCEL_URL}` : null,
+  process.env.VERCEL_BRANCH_URL ? `https://${process.env.VERCEL_BRANCH_URL}` : null,
   'http://localhost:3000',
   'http://127.0.0.1:3000'
 ].filter(Boolean);
@@ -64,17 +66,32 @@ const allowedOrigins = [
 const isAllowedOrigin = (origin) => {
   if (!origin) return true;
   if (!isProduction) return true;
-  if (allowedOrigins.includes(origin)) return true;
-  try {
-    const { hostname } = new URL(origin);
-    if (hostname.endsWith('.vercel.app')) return true;
-  } catch {
-    return false;
-  }
-  return false;
+  return allowedOrigins.includes(origin);
 };
 
-const verifyAdmin = (req, res, next) => {
+const extractToken = (req) => {
+  if (req.cookies?.admin_token) {
+    return req.cookies.admin_token;
+  }
+  if (req.headers.authorization && req.headers.authorization.startsWith('Bearer ')) {
+    return req.headers.authorization.split(' ')[1];
+  }
+  return null;
+};
+
+const authenticateAdminToken = async (token) => {
+  const decoded = jwt.verify(token, JWT_SECRET);
+  if (decoded.role !== 'admin') {
+    return { ok: false, status: 403, error: 'Forbidden: Admin access required' };
+  }
+  const admin = await Admin.findById(decoded.id).select('tokenVersion role');
+  if (!admin || (admin.tokenVersion ?? 0) !== (decoded.tokenVersion ?? 0)) {
+    return { ok: false, status: 401, error: 'Unauthorized: Session revoked or expired' };
+  }
+  return { ok: true, decoded };
+};
+
+const verifyAdmin = async (req, res, next) => {
   const safeMethods = ['GET', 'HEAD', 'OPTIONS'];
   if (!safeMethods.includes(req.method)) {
     const origin = req.headers.origin;
@@ -83,18 +100,17 @@ const verifyAdmin = (req, res, next) => {
     }
   }
 
-  let token = req.cookies?.admin_token;
-  if (!token && req.headers.authorization && req.headers.authorization.startsWith('Bearer ')) {
-    token = req.headers.authorization.split(' ')[1];
-  }
-
+  const token = extractToken(req);
   if (!token) {
     return res.status(401).json({ error: 'Unauthorized: Admin authentication token required' });
   }
 
   try {
-    const decoded = jwt.verify(token, JWT_SECRET);
-    req.admin = decoded;
+    const auth = await authenticateAdminToken(token);
+    if (!auth.ok) {
+      return res.status(auth.status).json({ error: auth.error });
+    }
+    req.admin = auth.decoded;
     next();
   } catch (err) {
     return res.status(401).json({ error: 'Unauthorized: Invalid or expired token' });
@@ -180,9 +196,15 @@ app.post('/api/auth/login', loginLimiter, async (req, res) => {
     }
 
     const token = jwt.sign(
-      { id: admin._id, email: admin.email, username: admin.username, role: admin.role },
+      {
+        id: admin._id,
+        email: admin.email,
+        username: admin.username,
+        role: admin.role,
+        tokenVersion: admin.tokenVersion ?? 0
+      },
       JWT_SECRET,
-      { expiresIn: '30d' }
+      { expiresIn: '7d' }
     );
 
     res.cookie('admin_token', token, {
@@ -190,12 +212,11 @@ app.post('/api/auth/login', loginLimiter, async (req, res) => {
       secure: isProduction,
       sameSite: 'lax',
       path: '/',
-      maxAge: 30 * 24 * 60 * 60 * 1000
+      maxAge: 7 * 24 * 60 * 60 * 1000
     });
 
     res.json({
       success: true,
-      token,
       admin: {
         id: admin._id,
         email: admin.email,
@@ -208,7 +229,18 @@ app.post('/api/auth/login', loginLimiter, async (req, res) => {
   }
 });
 
-app.post('/api/auth/logout', (req, res) => {
+app.post('/api/auth/logout', async (req, res) => {
+  const token = extractToken(req);
+  if (token) {
+    try {
+      const decoded = jwt.verify(token, JWT_SECRET);
+      if (decoded?.id) {
+        await Admin.findByIdAndUpdate(decoded.id, { $inc: { tokenVersion: 1 } });
+      }
+    } catch {
+      // Ignore expired/invalid token on logout
+    }
+  }
   res.clearCookie('admin_token', {
     httpOnly: true,
     secure: isProduction,
@@ -258,7 +290,7 @@ app.post('/api/upload', verifyAdmin, upload.single('file'), (req, res) => {
 
     uploadStream.end(req.file.buffer);
   } catch (error) {
-    res.status(500).json({ error: error.message });
+    res.status(500).json({ error: isProduction ? 'Internal server error' : error.message });
   }
 });
 
@@ -267,7 +299,7 @@ app.get('/api/profile', async (req, res) => {
     const profile = await Profile.findOne();
     res.json(profile || null);
   } catch (error) {
-    res.status(500).json({ error: error.message });
+    res.status(500).json({ error: isProduction ? 'Internal server error' : error.message });
   }
 });
 
@@ -286,7 +318,7 @@ app.put('/api/profile', verifyAdmin, async (req, res) => {
     await profile.save();
     res.json(profile);
   } catch (error) {
-    res.status(500).json({ error: error.message });
+    res.status(500).json({ error: isProduction ? 'Internal server error' : error.message });
   }
 });
 
@@ -295,7 +327,7 @@ app.get('/api/projects', async (req, res) => {
     const projects = await Project.find().sort({ order: 1, createdAt: -1 });
     res.json(projects);
   } catch (error) {
-    res.status(500).json({ error: error.message });
+    res.status(500).json({ error: isProduction ? 'Internal server error' : error.message });
   }
 });
 
@@ -346,7 +378,7 @@ app.delete('/api/projects/:id', verifyAdmin, async (req, res) => {
     if (!project) return res.status(404).json({ error: 'Project not found' });
     res.json({ message: 'Project deleted successfully' });
   } catch (error) {
-    res.status(500).json({ error: error.message });
+    res.status(500).json({ error: isProduction ? 'Internal server error' : error.message });
   }
 });
 
@@ -355,7 +387,7 @@ app.get('/api/tech-stack', async (req, res) => {
     const items = await TechStack.find().sort({ order: 1 });
     res.json(items);
   } catch (error) {
-    res.status(500).json({ error: error.message });
+    res.status(500).json({ error: isProduction ? 'Internal server error' : error.message });
   }
 });
 
@@ -388,13 +420,14 @@ app.put('/api/tech-stack', verifyAdmin, async (req, res) => {
 app.post('/api/contact', contactLimiter, async (req, res) => {
   try {
     const { name, email, message } = req.body;
-    if (!email || !message) {
-      return res.status(400).json({ error: 'Email and message are required' });
+    if (typeof email !== 'string' || typeof message !== 'string' || !email.trim() || !message.trim()) {
+      return res.status(400).json({ error: 'Valid email and message strings are required' });
     }
+    const cleanName = typeof name === 'string' && name.trim() ? name.trim() : 'Visitor';
     const newMessage = new ContactMessage({
-      name: (name || 'Visitor').slice(0, 100),
-      email: email.slice(0, 150),
-      message: message.slice(0, 5000)
+      name: cleanName.slice(0, 100),
+      email: email.trim().slice(0, 150),
+      message: message.trim().slice(0, 5000)
     });
     await newMessage.save();
     res.status(201).json({
@@ -402,7 +435,7 @@ app.post('/api/contact', contactLimiter, async (req, res) => {
       message: 'Message received and stored in MongoDB! Thank you for reaching out.'
     });
   } catch (error) {
-    res.status(500).json({ error: error.message });
+    res.status(500).json({ error: isProduction ? 'Internal server error' : error.message });
   }
 });
 
@@ -411,7 +444,7 @@ app.get('/api/contact', verifyAdmin, async (req, res) => {
     const messages = await ContactMessage.find().sort({ createdAt: -1 });
     res.json(messages);
   } catch (error) {
-    res.status(500).json({ error: error.message });
+    res.status(500).json({ error: isProduction ? 'Internal server error' : error.message });
   }
 });
 
@@ -424,7 +457,16 @@ app.get('/api/posts', async (req, res) => {
     const posts = await Post.find(query).sort({ order: 1, seriesOrder: 1, createdAt: -1 });
     res.json(posts);
   } catch (error) {
-    res.status(500).json({ error: error.message });
+    res.status(500).json({ error: isProduction ? 'Internal server error' : error.message });
+  }
+});
+
+app.get('/api/admin/posts', verifyAdmin, async (req, res) => {
+  try {
+    const posts = await Post.find().sort({ order: 1, seriesOrder: 1, createdAt: -1 });
+    res.json(posts);
+  } catch (error) {
+    res.status(500).json({ error: isProduction ? 'Internal server error' : error.message });
   }
 });
 
@@ -445,9 +487,24 @@ app.get('/api/posts/:slugOrId', async (req, res) => {
     if (!post) {
       return res.status(404).json({ error: 'Post not found' });
     }
+    if (!post.published) {
+      const token = extractToken(req);
+      let isAdmin = false;
+      if (token) {
+        try {
+          const auth = await authenticateAdminToken(token);
+          isAdmin = auth.ok;
+        } catch {
+          isAdmin = false;
+        }
+      }
+      if (!isAdmin) {
+        return res.status(404).json({ error: 'Post not found' });
+      }
+    }
     res.json(post);
   } catch (error) {
-    res.status(500).json({ error: error.message });
+    res.status(500).json({ error: isProduction ? 'Internal server error' : error.message });
   }
 });
 
@@ -480,9 +537,27 @@ async function generateUniqueSlug(baseText, existingPostId = null) {
   }
 }
 
+function pickPostFields(body = {}) {
+  const allowed = {};
+  if (typeof body.title === 'string') allowed.title = body.title.trim();
+  if (typeof body.slug === 'string') allowed.slug = body.slug.trim();
+  if (typeof body.description === 'string') allowed.description = body.description.trim();
+  if (typeof body.content === 'string') allowed.content = body.content;
+  if (typeof body.date === 'string') allowed.date = body.date.trim();
+  if (typeof body.readTime === 'string') allowed.readTime = body.readTime.trim();
+  if (typeof body.project === 'string') allowed.project = body.project.trim();
+  if (typeof body.seriesOrder === 'number') allowed.seriesOrder = body.seriesOrder;
+  if (typeof body.order === 'number') allowed.order = body.order;
+  if (typeof body.published === 'boolean') allowed.published = body.published;
+  if (Array.isArray(body.tags)) {
+    allowed.tags = body.tags.map((t) => String(t).trim()).filter(Boolean);
+  }
+  return allowed;
+}
+
 app.post('/api/posts', verifyAdmin, async (req, res) => {
   try {
-    const postData = { ...req.body };
+    const postData = pickPostFields(req.body);
     const sourceForSlug = postData.slug || postData.title || 'untitled';
     postData.slug = await generateUniqueSlug(sourceForSlug);
 
@@ -492,8 +567,9 @@ app.post('/api/posts', verifyAdmin, async (req, res) => {
   } catch (error) {
     if (error.code === 11000) {
       try {
-        const fallbackSlug = `${(req.body.slug || 'post')}-${Date.now().toString(36)}`;
-        const fallbackPost = new Post({ ...req.body, slug: fallbackSlug });
+        const postData = pickPostFields(req.body);
+        postData.slug = `${(postData.slug || 'post')}-${Date.now().toString(36)}`;
+        const fallbackPost = new Post(postData);
         await fallbackPost.save();
         return res.status(201).json(fallbackPost);
       } catch (retryError) {
@@ -506,7 +582,7 @@ app.post('/api/posts', verifyAdmin, async (req, res) => {
 
 app.put('/api/posts/:id', verifyAdmin, async (req, res) => {
   try {
-    const updateData = { ...req.body };
+    const updateData = pickPostFields(req.body);
     if (updateData.slug || updateData.title) {
       const sourceForSlug = updateData.slug || updateData.title;
       updateData.slug = await generateUniqueSlug(sourceForSlug, req.params.id);
@@ -525,7 +601,7 @@ app.delete('/api/posts/:id', verifyAdmin, async (req, res) => {
     if (!post) return res.status(404).json({ error: 'Post not found' });
     res.json({ message: 'Post deleted successfully' });
   } catch (error) {
-    res.status(500).json({ error: error.message });
+    res.status(500).json({ error: isProduction ? 'Internal server error' : error.message });
   }
 });
 

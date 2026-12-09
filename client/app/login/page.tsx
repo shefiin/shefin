@@ -59,7 +59,7 @@ export default function LoginPage() {
       }
 
       // Save auth and immediately go to write page (no intermediate success page)
-      setAdminAuth(data.token, data.admin);
+      setAdminAuth(data.admin);
       router.replace('/write');
     } catch (err: any) {
       setError(err.message || 'Failed to authenticate');

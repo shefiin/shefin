@@ -18,7 +18,9 @@ import {
   LogOut,
   ShieldCheck,
   KeyRound,
-  AlertCircle
+  AlertCircle,
+  Eye,
+  EyeOff
 } from 'lucide-react';
 import {
   setAdminAuth,
@@ -39,6 +41,7 @@ interface BlogPost {
   tags?: string[];
   project?: string;
   seriesOrder?: number;
+  published?: boolean;
   content?: string;
 }
 
@@ -151,7 +154,7 @@ export function AdminDrawer({
         throw new Error(data.error || 'Login failed. Please check credentials.');
       }
 
-      setAdminAuth(data.token, data.admin);
+      setAdminAuth(data.admin);
       setAdminUser(data.admin);
       setLoginPassword('');
       fetchMessages();
@@ -204,7 +207,9 @@ export function AdminDrawer({
   const fetchPosts = async () => {
     setLoadingPosts(true);
     try {
-      const res = await fetch(`${API_BASE_URL}/api/posts`);
+      const res = await fetch(`${API_BASE_URL}/api/admin/posts`, {
+        credentials: 'include',
+      });
       const data = await res.json();
       if (Array.isArray(data)) {
         setPosts(data);
@@ -213,6 +218,34 @@ export function AdminDrawer({
       console.error(err);
     } finally {
       setLoadingPosts(false);
+    }
+  };
+
+  const handleTogglePostVisibility = async (post: BlogPost) => {
+    if (!post._id) return;
+    const nextPublished = !(post.published ?? true);
+    try {
+      const res = await fetch(`${API_BASE_URL}/api/posts/${post._id}`, {
+        method: 'PUT',
+        credentials: 'include',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ published: nextPublished }),
+      });
+      if (res.status === 401) {
+        handleLogout();
+        setLoginError('Session expired or unauthorized. Please sign in again.');
+        return;
+      }
+      if (res.ok) {
+        setPosts((prev) =>
+          prev.map((p) => (p._id === post._id ? { ...p, published: nextPublished } : p))
+        );
+        setActionNotice(nextPublished ? 'Article is now visible!' : 'Article hidden from public view.');
+        setTimeout(() => setActionNotice(null), 3000);
+        onDataRefresh();
+      }
+    } catch (err) {
+      console.error(err);
     }
   };
 
@@ -841,6 +874,11 @@ export function AdminDrawer({
                               <span>{post.date}</span>
                               <span>•</span>
                               <span>{post.readTime}</span>
+                              {post.published === false && (
+                                <span className="px-1.5 py-[0.5px] rounded bg-neutral-200/80 text-neutral-700 font-semibold">
+                                  Hidden
+                                </span>
+                              )}
                             </div>
                             <h5 className="text-xs font-mono font-semibold text-neutral-900">
                               {post.title}
@@ -850,6 +888,24 @@ export function AdminDrawer({
                             </p>
                           </div>
                           <div className="flex items-center gap-1 shrink-0">
+                            {post._id && (
+                              <button
+                                type="button"
+                                onClick={() => handleTogglePostVisibility(post)}
+                                className={`p-1 transition ${
+                                  post.published === false
+                                    ? 'text-amber-600 hover:text-amber-800'
+                                    : 'text-neutral-400 hover:text-neutral-800'
+                                }`}
+                                title={post.published === false ? 'Unhide Article' : 'Hide Article'}
+                              >
+                                {post.published === false ? (
+                                  <EyeOff className="w-3.5 h-3.5" />
+                                ) : (
+                                  <Eye className="w-3.5 h-3.5" />
+                                )}
+                              </button>
+                            )}
                             <Link
                               href={`/write?slug=${post.slug || post._id}`}
                               onClick={onClose}
