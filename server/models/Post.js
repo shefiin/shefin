@@ -5,7 +5,7 @@ const postSchema = new mongoose.Schema({
   slug: { type: String, required: true, unique: true },
   description: { type: String, required: true },
   content: { type: String, default: '' },
-  date: { type: String, default: 'Nov 2026' },
+  date: { type: String, default: () => new Date().toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }) },
   readTime: { type: String, default: '4 min read' },
   tags: [{ type: String }],
   project: { type: String, default: '' },

@@ -326,7 +326,7 @@ export function AdminDrawer({
           description: newPostDesc,
           tags: tagsArray,
           readTime: newPostReadTime || '5 min read',
-          date: new Date().toLocaleDateString('en-US', { month: 'short', year: 'numeric' })
+          date: new Date().toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })
         })
       });
 

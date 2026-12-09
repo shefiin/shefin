@@ -280,7 +280,7 @@ export default function WritingStudio() {
       project: project.trim(),
       seriesOrder: seriesOrder ? Number(seriesOrder) : 0,
       readTime: readTime || '3 min read',
-      date: new Date().toLocaleDateString('en-US', { month: 'short', year: 'numeric' }),
+      date: new Date().toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }),
     };
 
     try {
