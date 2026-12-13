@@ -59,7 +59,7 @@ function WritingsList() {
   }, []);
 
   return (
-    <div className="max-w-[820px] mx-auto bg-white border border-neutral-200/80 shadow-[0_1px_4px_rgba(0,0,0,0.03)] px-6 py-8 sm:px-14 sm:py-12">
+    <div className="max-w-[820px] mx-auto bg-white border border-neutral-200/80 shadow-[0_1px_4px_rgba(0,0,0,0.03)] px-4 py-6 sm:px-14 sm:py-12">
       {/* Top Navigation */}
       <div className="flex items-center justify-between mb-8 pb-4 border-b border-neutral-100">
         <Link
@@ -84,10 +84,10 @@ function WritingsList() {
 
       {/* Header */}
       <header className="mb-8">
-        <h1 className="text-[28px] sm:text-[34px] font-mono font-bold text-neutral-900 tracking-tight leading-snug mb-2">
+        <h1 className="text-[22px] sm:text-[34px] font-mono font-bold text-neutral-900 tracking-tight leading-snug mb-2">
           WRITINGS
         </h1>
-        <p className="text-[13.5px] text-neutral-500 leading-relaxed">
+        <p className="text-[11.5px] sm:text-[13.5px] text-neutral-500 leading-relaxed">
           Documenting my project journey, experiments and insights.
         </p>
       </header>
@@ -116,11 +116,11 @@ function WritingsList() {
                 <ArrowRight className="w-3.5 h-3.5 text-neutral-300 group-hover:text-amber-600 group-hover:translate-x-0.5 transition" />
               </div>
 
-              <h3 className="text-[18px] font-serif font-semibold text-neutral-900 group-hover:text-amber-700 transition leading-snug mb-1">
+              <h3 className="text-[15px] sm:text-[18px] font-serif font-semibold text-neutral-900 group-hover:text-amber-700 transition leading-snug mb-1">
                 {post.title}
               </h3>
 
-              <p className="text-[15.5px] font-serif text-neutral-500 leading-relaxed line-clamp-2">
+              <p className="text-[12.5px] sm:text-[15.5px] font-serif text-neutral-500 leading-relaxed line-clamp-2">
                 {post.description}
               </p>
 
@@ -146,8 +146,8 @@ function WritingsList() {
 
 export default function WritingIndexPage() {
   return (
-    <main className="min-h-screen bg-[#f5f5f3] text-neutral-900 font-mono py-8 sm:py-14 px-3 sm:px-6 selection:bg-amber-100">
-      <Suspense fallback={<div className="max-w-[820px] mx-auto bg-white border border-neutral-200/80 px-6 py-8 sm:px-14 sm:py-12 font-mono text-xs text-neutral-400">Loading writings...</div>}>
+    <main className="min-h-screen bg-[#f5f5f3] text-neutral-900 font-mono py-4 sm:py-14 px-2 sm:px-6 selection:bg-amber-100">
+      <Suspense fallback={<div className="max-w-[820px] mx-auto bg-white border border-neutral-200/80 px-4 py-6 sm:px-14 sm:py-12 font-mono text-xs text-neutral-400">Loading writings...</div>}>
         <WritingsList />
       </Suspense>
     </main>
