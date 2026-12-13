@@ -94,16 +94,17 @@ const stack = [
 
 export default function EnlearnCaseStudyPage() {
   return (
-    <main className="min-h-screen bg-white text-neutral-900 font-mono py-16 px-6 sm:px-8 selection:bg-amber-100">
-      <div className="max-w-[620px] mx-auto">
+    <main className="min-h-screen bg-white text-neutral-900 font-mono py-10 sm:py-16 px-4 sm:px-8 selection:bg-amber-100">
+      <div className="max-w-[680px] mx-auto">
         {/* Top Navigation */}
         <div className="flex items-center justify-between mb-8 pb-4 border-b border-neutral-100">
           <Link
             href="/"
-            className="inline-flex items-center gap-1.5 text-xs text-neutral-500 hover:text-neutral-900 transition-colors group"
+            aria-label="Back to Portfolio"
+            title="Back to Portfolio"
+            className="inline-flex items-center justify-center w-7 h-7 rounded-md border border-neutral-200/80 bg-neutral-50/60 hover:bg-neutral-100/90 text-neutral-800 transition-colors group"
           >
-            <ArrowLeft className="w-3.5 h-3.5 group-hover:-translate-x-1 transition-transform" />
-            <span>Back to Portfolio</span>
+            <ArrowLeft className="w-3.5 h-3.5 group-hover:-translate-x-0.5 transition-transform" />
           </Link>
 
           <a
@@ -119,13 +120,13 @@ export default function EnlearnCaseStudyPage() {
 
         {/* Header */}
         <header className="mb-10">
-          <div className="text-[11px] uppercase tracking-widest text-neutral-400 font-medium mb-2">
+          <div className="text-[11px] sm:text-[12px] uppercase tracking-widest text-neutral-400 font-medium mb-2">
             Case Study · Freelance Work
           </div>
-          <h1 className="text-2xl sm:text-[26px] font-sans font-bold text-neutral-900 tracking-tight leading-snug mb-3">
+          <h1 className="text-[24px] sm:text-[34px] font-sans font-bold text-neutral-900 tracking-tight leading-snug mb-3">
             Enlearn Academy
           </h1>
-          <p className="text-xs text-neutral-600 leading-relaxed mb-4">
+          <p className="text-[13.5px] sm:text-[15.5px] text-neutral-600 leading-relaxed mb-4">
             Lead generation platform, admin panel with lead collection, custom mini CRM, and CMS — built with a layered repository architecture and asynchronous outbox workers.
           </p>
 
@@ -133,7 +134,7 @@ export default function EnlearnCaseStudyPage() {
             {stack.map((tech) => (
               <span
                 key={tech}
-                className="text-[10px] px-1.5 py-[1px] rounded bg-neutral-100 text-neutral-600 border border-neutral-200/60"
+                className="text-[10.5px] sm:text-[11.5px] px-2 py-[1.5px] rounded bg-neutral-100 text-neutral-600 border border-neutral-200/60"
               >
                 {tech}
               </span>
@@ -148,11 +149,11 @@ export default function EnlearnCaseStudyPage() {
               key={section.number}
               className="space-y-2.5 pb-6 border-b border-neutral-100 last:border-b-0"
             >
-              <h2 className="text-sm font-sans font-semibold text-neutral-900">
+              <h2 className="text-[17px] sm:text-[20px] font-sans font-semibold text-neutral-900">
                 {section.title}
               </h2>
 
-              <div className="space-y-2.5 text-[11.5px] leading-relaxed">
+              <div className="space-y-3 text-[13.5px] sm:text-[15px] leading-relaxed">
                 <div>
                   <span className="font-semibold text-neutral-800">Problem: </span>
                   <span className="text-neutral-600">{section.problem}</span>

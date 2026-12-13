@@ -355,39 +355,39 @@ export default function WritingStudio() {
   }
 
   return (
-    <div className="min-h-screen bg-[#fafafa] text-neutral-800 antialiased selection:bg-amber-100">
+    <div className="min-h-screen bg-[#fafafa] text-neutral-800 antialiased selection:bg-amber-100 overflow-x-hidden">
       {/* Top Studio Header */}
       <header className="sticky top-0 z-30 border-b border-neutral-200/80 bg-white/90 backdrop-blur-md">
-        <div className="max-w-[840px] mx-auto px-4 sm:px-6 h-14 flex items-center justify-between gap-3">
-          <div className="flex items-center gap-3">
+        <div className="max-w-[840px] mx-auto px-3 sm:px-6 min-h-14 py-2 sm:py-0 flex items-center justify-between gap-2">
+          <div className="flex items-center gap-2 sm:gap-3 min-w-0">
             <Link
               href="/"
-              className="inline-flex items-center gap-1.5 text-xs font-mono text-neutral-400 hover:text-neutral-900 transition-colors group"
+              className="inline-flex items-center gap-1 text-xs font-mono text-neutral-400 hover:text-neutral-900 transition-colors group shrink-0"
             >
               <ArrowLeft className="w-3.5 h-3.5 group-hover:-translate-x-1 transition-transform" />
-              <span>Portfolio</span>
+              <span className="hidden sm:inline">Portfolio</span>
             </Link>
 
-            <span className="text-neutral-300 font-mono">/</span>
+            <span className="hidden sm:inline text-neutral-300 font-mono">/</span>
 
-            <span className="text-xs font-mono font-medium text-neutral-700 flex items-center gap-1.5">
-              <Edit3 className="w-3 h-3 text-amber-600" />
-              <span>{postId ? (isEditingMode ? 'Editing Post' : 'Post Saved') : 'Writing Studio'}</span>
+            <span className="text-xs font-mono font-medium text-neutral-700 flex items-center gap-1.5 truncate">
+              <Edit3 className="w-3 h-3 text-amber-600 shrink-0" />
+              <span className="truncate">{postId ? (isEditingMode ? 'Editing' : 'Saved') : 'Studio'}</span>
             </span>
           </div>
 
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
             <button
               type="button"
               onClick={() => setPreviewMode(!previewMode)}
-              className={`inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-mono transition border ${
+              className={`inline-flex items-center gap-1 px-2 sm:px-2.5 py-1.5 rounded-lg text-[11px] sm:text-xs font-mono transition border ${
                 previewMode
                   ? 'bg-neutral-100 text-neutral-900 border-neutral-300 font-semibold'
                   : 'bg-white text-neutral-600 border-neutral-200 hover:bg-neutral-50 hover:text-neutral-900'
               }`}
             >
               <Eye className="w-3.5 h-3.5" />
-              <span>{previewMode ? 'Edit Mode' : 'Preview'}</span>
+              <span>{previewMode ? 'Edit' : 'Preview'}</span>
             </button>
 
             {postId && (
@@ -395,7 +395,7 @@ export default function WritingStudio() {
                 type="button"
                 onClick={handleStartNewArticle}
                 title="Start a blank new article"
-                className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-mono transition border bg-white text-neutral-600 border-neutral-200 hover:bg-neutral-50 hover:text-neutral-900 shadow-2xs"
+                className="inline-flex items-center gap-1 px-2 sm:px-2.5 py-1.5 rounded-lg text-[11px] sm:text-xs font-mono transition border bg-white text-neutral-600 border-neutral-200 hover:bg-neutral-50 hover:text-neutral-900 shadow-2xs"
               >
                 <Plus className="w-3.5 h-3.5 text-neutral-500" />
                 <span className="hidden sm:inline">New Article</span>
@@ -407,7 +407,7 @@ export default function WritingStudio() {
                 <button
                   type="button"
                   onClick={() => setIsEditingMode(true)}
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-mono transition border bg-white text-neutral-700 border-neutral-200 hover:bg-neutral-50 hover:text-neutral-900 shadow-2xs font-medium"
+                  className="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-lg text-[11px] sm:text-xs font-mono transition border bg-white text-neutral-700 border-neutral-200 hover:bg-neutral-50 hover:text-neutral-900 shadow-2xs font-medium"
                 >
                   <Edit3 className="w-3.5 h-3.5 text-amber-600" />
                   <span>Edit</span>
@@ -418,7 +418,7 @@ export default function WritingStudio() {
                   onClick={handlePublish}
                   disabled={!isDirty || isPublishing}
                   title={!isDirty ? 'Make any change to enable update' : 'Save updates to article'}
-                  className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-mono transition border ${
+                  className={`inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-lg text-[11px] sm:text-xs font-mono transition border ${
                     !isDirty || isPublishing
                       ? 'bg-neutral-100 text-neutral-400 border-neutral-200 cursor-not-allowed opacity-60'
                       : 'bg-white text-neutral-900 border-neutral-300 hover:bg-neutral-50 shadow-2xs font-medium'
@@ -433,10 +433,11 @@ export default function WritingStudio() {
                 type="button"
                 onClick={handlePublish}
                 disabled={isPublishing}
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-mono transition border bg-white text-neutral-800 border-neutral-300 hover:bg-neutral-50 hover:text-neutral-900 shadow-2xs font-medium disabled:opacity-50"
+                className="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-lg text-[11px] sm:text-xs font-mono transition border bg-white text-neutral-800 border-neutral-300 hover:bg-neutral-50 hover:text-neutral-900 shadow-2xs font-medium disabled:opacity-50"
               >
                 <Save className="w-3.5 h-3.5 text-neutral-500" />
-                <span>{isPublishing ? 'Publishing...' : 'Publish Article'}</span>
+                <span className="sm:hidden">{isPublishing ? 'Saving...' : 'Publish'}</span>
+                <span className="hidden sm:inline">{isPublishing ? 'Publishing...' : 'Publish Article'}</span>
               </button>
             )}
 
@@ -454,8 +455,8 @@ export default function WritingStudio() {
 
       {/* Notification Toast */}
       {publishSuccess && (
-        <div className="max-w-[840px] mx-auto px-4 sm:px-6 mt-4">
-          <div className="flex items-center justify-between p-3.5 rounded-xl border border-emerald-200 bg-emerald-50 text-emerald-900 text-xs font-mono">
+        <div className="max-w-[840px] mx-auto px-3 sm:px-6 mt-4">
+          <div className="flex flex-wrap items-center justify-between gap-2 p-3 sm:p-3.5 rounded-xl border border-emerald-200 bg-emerald-50 text-emerald-900 text-xs font-mono">
             <div className="flex items-center gap-2">
               <CheckCircle className="w-4 h-4 text-emerald-600 shrink-0" />
               <span>Article successfully stored in MongoDB!</span>
@@ -486,11 +487,11 @@ export default function WritingStudio() {
       )}
 
       {/* Main Container */}
-      <main className="max-w-[840px] mx-auto px-4 sm:px-6 pt-8 pb-24">
+      <main className="max-w-[840px] mx-auto px-3 sm:px-6 pt-6 sm:pt-8 pb-24">
         {previewMode ? (
           /* PREVIEW MODE */
           <div className="max-w-[620px] mx-auto">
-            <div className="p-2 mb-6 rounded-lg bg-amber-50/80 border border-amber-200/60 text-[11px] font-mono text-amber-800 flex items-center justify-between">
+            <div className="p-2.5 mb-6 rounded-lg bg-amber-50/80 border border-amber-200/60 text-[11px] font-mono text-amber-800 flex flex-wrap items-center justify-between gap-2">
               <span>Previewing how your article will look on your portfolio:</span>
               <button
                 onClick={() => setPreviewMode(false)}
@@ -503,25 +504,9 @@ export default function WritingStudio() {
             <div className="flex items-center gap-2 text-[11px] font-mono text-neutral-400 mb-2.5">
               <span className="inline-flex items-center gap-1">
                 <Calendar className="w-3 h-3 text-neutral-400" />
-                {new Date().toLocaleDateString('en-US', { month: 'short', year: 'numeric' })}
-              </span>
-              <span>•</span>
-              <span className="inline-flex items-center gap-1">
-                <Clock className="w-3 h-3 text-neutral-400" />
-                {readTime}
+                {new Date().toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })}
               </span>
             </div>
-
-            {/* Project / Series Badge in Preview */}
-            {project && (
-              <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-amber-50 border border-amber-200/80 text-[11px] font-mono text-amber-800 mb-3">
-                <FileText className="w-3.5 h-3.5 text-amber-600" />
-                <span>
-                  Part of series: <strong>{project}</strong>
-                  {seriesOrder ? ` #${seriesOrder}` : ''}
-                </span>
-              </div>
-            )}
 
             <h1 className="text-2xl sm:text-[26px] font-sans font-bold text-neutral-900 tracking-tight leading-snug mb-3">
               {title || 'Untitled Post'}
@@ -557,7 +542,7 @@ export default function WritingStudio() {
           /* EDIT MODE */
           <div className="space-y-6">
             {/* Metadata Section */}
-            <div className="p-6 rounded-2xl border border-neutral-200/80 bg-white space-y-4 shadow-2xs">
+            <div className="p-4 sm:p-6 rounded-2xl border border-neutral-200/80 bg-white space-y-4 shadow-2xs">
               {/* Title */}
               <div>
                 <input
@@ -574,94 +559,6 @@ export default function WritingStudio() {
                 )}
               </div>
 
-              {/* Project / Series Selector */}
-              <div className="pt-2 pb-1 border-t border-neutral-100 flex flex-wrap items-center gap-2.5 text-xs font-mono">
-                <div className="flex items-center gap-1.5 text-neutral-500">
-                  <FileText className="w-3.5 h-3.5 text-amber-600" />
-                  <span className="font-medium text-[11.5px]">Group / Series:</span>
-                </div>
-
-                {!isCustomProject ? (
-                  <Select
-                    value={project ? project : "__standalone__"}
-                    onValueChange={(val) => {
-                      if (val === '__custom__') {
-                        setIsCustomProject(true);
-                        setProject('');
-                      } else if (val === '__standalone__') {
-                        setProject('');
-                      } else {
-                        setProject(val);
-                      }
-                    }}
-                  >
-                    <SelectTrigger className="w-[260px] sm:w-[280px]">
-                      <SelectValue placeholder="Select group / series" />
-                    </SelectTrigger>
-                    <SelectContent>
-                      <SelectGroup>
-                        <SelectLabel>General</SelectLabel>
-                        <SelectItem value="__standalone__">Standalone / General Writing</SelectItem>
-                      </SelectGroup>
-                      {availableProjects.length > 0 && (
-                        <>
-                          <SelectSeparator />
-                          <SelectGroup>
-                            <SelectLabel>Existing Projects</SelectLabel>
-                            {availableProjects.map((p) => (
-                              <SelectItem key={p._id || p.title} value={p.title}>
-                                {p.title}
-                              </SelectItem>
-                            ))}
-                          </SelectGroup>
-                        </>
-                      )}
-                      <SelectSeparator />
-                      <SelectGroup>
-                        <SelectItem value="__custom__" className="text-amber-800 font-medium">
-                          + Enter custom project / series...
-                        </SelectItem>
-                      </SelectGroup>
-                    </SelectContent>
-                  </Select>
-                ) : (
-                  <div className="flex items-center gap-1.5">
-                    <input
-                      type="text"
-                      value={project}
-                      onChange={(e) => setProject(e.target.value)}
-                      placeholder="Project or series name..."
-                      className="px-2.5 py-1 rounded-lg border border-neutral-300 bg-white text-neutral-800 text-xs font-mono focus:outline-none focus:border-amber-500"
-                      autoFocus
-                    />
-                    <button
-                      type="button"
-                      onClick={() => {
-                        setIsCustomProject(false);
-                        setProject('');
-                      }}
-                      className="text-[11px] text-neutral-400 hover:text-neutral-700 underline px-1"
-                    >
-                      Cancel
-                    </button>
-                  </div>
-                )}
-
-                {project && (
-                  <div className="flex items-center gap-1.5 ml-1">
-                    <span className="text-neutral-400 text-[11px]">#:</span>
-                    <input
-                      type="number"
-                      min="1"
-                      value={seriesOrder}
-                      onChange={(e) => setSeriesOrder(e.target.value ? Number(e.target.value) : '')}
-                      placeholder="e.g. 1"
-                      className="w-16 px-2 py-1 rounded-lg border border-neutral-200/90 bg-neutral-50 text-neutral-800 text-xs font-mono focus:outline-none focus:border-neutral-400"
-                    />
-                  </div>
-                )}
-              </div>
-
               {/* Description / Summary */}
               <div>
                 <textarea
@@ -673,9 +570,9 @@ export default function WritingStudio() {
                 />
               </div>
 
-              {/* Tags & Read Time Bar */}
+              {/* Tags Bar */}
               <div className="pt-3 border-t border-neutral-100 flex flex-wrap items-center justify-between gap-3">
-                <div className="flex flex-wrap items-center gap-1.5">
+                <div className="flex flex-wrap items-center gap-1.5 w-full">
                   {tags.map((tag) => (
                     <span
                       key={tag}
@@ -697,14 +594,8 @@ export default function WritingStudio() {
                     onChange={(e) => setTagInput(e.target.value)}
                     onKeyDown={handleAddTag}
                     placeholder="+ Add tag (press Enter)"
-                    className="text-[11px] font-mono px-2 py-0.5 bg-transparent text-neutral-600 placeholder:text-neutral-400 focus:outline-none"
+                    className="text-[11px] font-mono px-2 py-0.5 bg-transparent text-neutral-600 placeholder:text-neutral-400 focus:outline-none min-w-0 flex-1"
                   />
-                </div>
-
-                {/* Read time badge */}
-                <div className="flex items-center gap-1 text-neutral-400 shrink-0 text-[11px] font-mono">
-                  <Clock className="w-3 h-3 text-neutral-400" />
-                  <span>{readTime}</span>
                 </div>
               </div>
             </div>

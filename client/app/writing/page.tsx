@@ -131,7 +131,7 @@ function WritingsList() {
                       key={t}
                       className="text-[11px] px-1.5 py-[1px] rounded bg-neutral-100 text-neutral-600 border border-neutral-200/50"
                     >
-                      #{t}
+                      {t}
                     </span>
                   ))}
                 </div>

@@ -140,6 +140,7 @@ export default function Home() {
   const [isAdminDrawerOpen, setIsAdminDrawerOpen] = useState(false);
   const [isMongoLive, setIsMongoLive] = useState(false);
   const [isAdminLoggedIn, setIsAdminLoggedIn] = useState(false);
+  const [adminMenuOpen, setAdminMenuOpen] = useState(false);
 
   const checkAdminAuth = async () => {
     try {
@@ -233,21 +234,31 @@ export default function Home() {
     <main className="min-h-screen bg-white text-neutral-900 font-mono py-16 px-6 sm:px-8">
       {/* Admin Profile & Actions (Top Right) */}
       {isAdminLoggedIn && (
-        <div className="fixed top-5 right-5 sm:top-6 sm:right-6 z-40 group">
-          {/* Main Trigger: Profile Icon (morphs to a dot when hovering) */}
-          <div
+        <div
+          className="fixed top-5 right-5 sm:top-6 sm:right-6 z-40 group"
+          onMouseLeave={() => setAdminMenuOpen(false)}
+        >
+          {/* Main Trigger: Profile Icon (morphs to a dot when open/hovering) */}
+          <button
+            type="button"
+            onClick={() => setAdminMenuOpen((prev) => !prev)}
             aria-label="Admin Profile Menu"
+            aria-expanded={adminMenuOpen}
             className="w-9 h-9 rounded-full bg-white hover:bg-neutral-100 text-neutral-600 hover:text-neutral-900 border border-neutral-200/90 hover:border-neutral-300 shadow-2xs flex items-center justify-center transition-all duration-150 cursor-pointer"
           >
-            <User className="w-4 h-4 text-neutral-600 group-hover:hidden transition-all" />
-            <span className="hidden group-hover:block w-1.5 h-1.5 rounded-full bg-neutral-500 transition-all" />
-          </div>
+            <User className={`w-4 h-4 text-neutral-600 transition-all ${adminMenuOpen ? 'hidden' : 'group-hover:hidden'}`} />
+            <span className={`w-1.5 h-1.5 rounded-full bg-neutral-500 transition-all ${adminMenuOpen ? 'block' : 'hidden group-hover:block'}`} />
+          </button>
 
-          {/* Hover Dropdown: 1. Profile icon, 2. Pencil icon */}
-          <div className="absolute right-0 top-full pt-1.5 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-150 flex flex-col gap-1.5 items-center">
+          {/* Hover / Tap Dropdown: 1. Profile icon, 2. Pencil icon */}
+          <div
+            className={`absolute right-0 top-full pt-1.5 transition-all duration-150 flex flex-col gap-1.5 items-center ${adminMenuOpen ? 'opacity-100 visible' : 'opacity-0 invisible group-hover:opacity-100 group-hover:visible'
+              }`}
+          >
             {/* 1. Profile Icon (opens Profile page) */}
             <Link
               href="/profile"
+              onClick={() => setAdminMenuOpen(false)}
               aria-label="Profile"
               title="Profile"
               className="w-9 h-9 rounded-full bg-white hover:bg-neutral-100 text-neutral-600 hover:text-neutral-900 border border-neutral-200/90 hover:border-neutral-300 shadow-2xs flex items-center justify-center transition-all duration-150"
@@ -258,6 +269,7 @@ export default function Home() {
             {/* 2. Pencil Icon (opens Writing Studio) */}
             <Link
               href="/write"
+              onClick={() => setAdminMenuOpen(false)}
               aria-label="Writing Studio"
               title="Writing Studio"
               className="w-9 h-9 rounded-full bg-white hover:bg-neutral-100 text-neutral-600 hover:text-neutral-900 border border-neutral-200/90 hover:border-neutral-300 shadow-2xs flex items-center justify-center transition-all duration-150"
@@ -337,7 +349,7 @@ export default function Home() {
 
         {/* SECTION 1: PROJECTS */}
         <section className="mb-12">
-          <h2 className="text-[12.5px] font-mono uppercase tracking-widest text-neutral-400 font-medium mb-3">
+          <h2 className="text-[12.5px] font-mono uppercase tracking-widest text-[#d97706] font-medium mb-3">
             PROJECTS
           </h2>
 
@@ -349,17 +361,9 @@ export default function Home() {
               >
                 {/* Title & Source Code Link Below */}
                 <div>
-                  <div className="flex items-center gap-2 flex-wrap">
-                    <h3 className="text-[15px] font-mono font-semibold text-neutral-900">
-                      {project.title}
-                    </h3>
-                    {project.status && (
-                      <span className="inline-flex items-center gap-1 text-[9px] leading-none font-mono px-1.5 py-[2px] rounded-full bg-amber-50 text-amber-800 border border-amber-200/70">
-                        <span className="w-1 h-1 rounded-full bg-amber-500 animate-pulse" />
-                        {project.status}
-                      </span>
-                    )}
-                  </div>
+                  <h3 className="text-[15px] font-mono font-semibold text-neutral-900">
+                    {project.title}
+                  </h3>
 
                   {project.sourceCode && (
                     <div className="mt-1">
@@ -410,7 +414,7 @@ export default function Home() {
 
         {/* SECTION 2: WRITING */}
         <section className="mb-12">
-          <h2 className="text-[12.5px] font-mono uppercase tracking-widest text-neutral-400 font-medium mb-3">
+          <h2 className="text-[12.5px] font-mono uppercase tracking-widest text-[#d97706] font-medium mb-3">
             WRITING
           </h2>
 
@@ -435,26 +439,9 @@ export default function Home() {
                     <ArrowRight className="w-3.5 h-3.5 text-neutral-300 group-hover:text-neutral-800 group-hover:translate-x-0.5 transition" />
                   </div>
 
-                  <h3 className="text-[18.5px] font-serif font-semibold text-neutral-900 group-hover:text-amber-700 transition leading-snug mb-1">
+                  <h3 className="text-[18.5px] font-serif font-semibold text-neutral-900 group-hover:text-amber-700 transition leading-snug">
                     {post.title}
                   </h3>
-
-                  <p className="text-[14px] font-serif text-neutral-500 leading-relaxed">
-                    {post.description}
-                  </p>
-
-                  {post.tags && post.tags.length > 0 && (
-                    <div className="flex flex-wrap gap-1.5 mt-2.5 pt-2 border-t border-neutral-100">
-                      {post.tags.map((tag) => (
-                        <span
-                          key={tag}
-                          className="text-[11px] font-mono px-1.5 py-[1px] leading-tight rounded bg-neutral-100/70 text-neutral-600 border border-neutral-200/50"
-                        >
-                          #{tag}
-                        </span>
-                      ))}
-                    </div>
-                  )}
                 </Link>
               );
             })}
@@ -465,7 +452,7 @@ export default function Home() {
               href="/writing"
               className="inline-flex items-center gap-1.5 text-[13.5px] font-mono text-neutral-600 hover:text-neutral-900 border-b border-neutral-300 hover:border-neutral-900 pb-0.5 transition group"
             >
-              <span>View all writings & project series ({posts.length})</span>
+              <span>View all writings</span>
               <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
             </Link>
           </div>
@@ -474,7 +461,7 @@ export default function Home() {
         {/* SECTION 3: WORK */}
         <section className="mb-12">
           <div className="mb-4">
-            <h2 className="text-[12.5px] font-mono uppercase tracking-widest text-neutral-400 font-medium mb-1">
+            <h2 className="text-[12.5px] font-mono uppercase tracking-widest text-[#d97706] font-medium mb-1">
               WORK
             </h2>
             <p className="text-[13.5px] font-mono text-neutral-600 font-medium">
@@ -537,7 +524,7 @@ export default function Home() {
                 </a>
               </div>
               <p className="text-[13px] font-mono text-neutral-500 leading-relaxed">
-                Team Project - e-commerce platform with Clean Architecture, atomic inventory reservation, idempotent Razorpay webhooks &amp; granular RBAC.
+                Team Project - E-commerce platform with Clean Architecture, atomic inventory reservation, idempotent Razorpay webhooks &amp; granular RBAC.
               </p>
             </div>
 
@@ -581,7 +568,7 @@ export default function Home() {
 
         {/* SECTION 4: TECH STACK */}
         <section className="mb-12">
-          <h2 className="text-[12.5px] font-mono uppercase tracking-widest text-neutral-400 font-medium mb-3">
+          <h2 className="text-[12.5px] font-mono uppercase tracking-widest text-[#d97706] font-medium mb-3">
             TECH STACK
           </h2>
 
@@ -600,7 +587,7 @@ export default function Home() {
 
         {/* SECTION 4: GET IN TOUCH */}
         <section className="mb-14">
-          <h2 className="text-[12.5px] font-mono uppercase tracking-widest text-neutral-400 font-medium mb-3">
+          <h2 className="text-[12.5px] font-mono uppercase tracking-widest text-[#d97706] font-medium mb-3">
             GET IN TOUCH
           </h2>
           <div className="space-y-1 text-[13.5px] font-mono text-neutral-700">

@@ -513,9 +513,8 @@ export default function ArticleView({ slug }: { slug: string }) {
               {post.tags.map((tag) => (
                 <span
                   key={tag}
-                  className="inline-flex items-center gap-0.5 text-[10px] font-mono px-2 py-0.5 rounded bg-neutral-100 text-neutral-600 border border-neutral-200/70"
+                  className="inline-flex items-center text-[10px] font-mono px-2 py-0.5 rounded bg-neutral-100 text-neutral-600 border border-neutral-200/70"
                 >
-                  <Hash className="w-2.5 h-2.5 text-neutral-400" />
                   {tag}
                 </span>
               ))}

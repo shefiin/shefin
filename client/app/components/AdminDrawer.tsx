@@ -872,8 +872,6 @@ export function AdminDrawer({
                           <div className="space-y-1">
                             <div className="flex items-center gap-2 text-[10px] font-mono text-neutral-400">
                               <span>{post.date}</span>
-                              <span>•</span>
-                              <span>{post.readTime}</span>
                               {post.published === false && (
                                 <span className="px-1.5 py-[0.5px] rounded bg-neutral-200/80 text-neutral-700 font-semibold">
                                   Hidden
