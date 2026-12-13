@@ -57,8 +57,10 @@ const contactLimiter = rateLimit({
 
 const allowedOrigins = [
   process.env.CLIENT_URL,
+  process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : null,
   process.env.VERCEL_URL ? `https://${process.env.VERCEL_URL}` : null,
   process.env.VERCEL_BRANCH_URL ? `https://${process.env.VERCEL_BRANCH_URL}` : null,
+  'https://shefiin.vercel.app',
   'http://localhost:3000',
   'http://127.0.0.1:3000'
 ].filter(Boolean);
