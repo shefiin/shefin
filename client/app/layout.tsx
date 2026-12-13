@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Plus_Jakarta_Sans, Geist_Mono } from "next/font/google";
+import { Plus_Jakarta_Sans, Geist_Mono, Source_Serif_4 } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
 import "./globals.css";
 
@@ -10,6 +10,11 @@ const plusJakartaSans = Plus_Jakarta_Sans({
 
 const geistMono = Geist_Mono({
   variable: "--font-geist-mono",
+  subsets: ["latin"],
+});
+
+const sourceSerif4 = Source_Serif_4({
+  variable: "--font-source-serif-4",
   subsets: ["latin"],
 });
 
@@ -32,8 +37,9 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${plusJakartaSans.variable} ${geistMono.variable} antialiased`}>
+    <html lang="en" className={`${plusJakartaSans.variable} ${geistMono.variable} ${sourceSerif4.variable} antialiased`}>
       <body className="bg-white text-neutral-900 selection:bg-amber-200 selection:text-neutral-900 min-h-screen">
+        <style>{`.font-serif { font-family: var(--font-source-serif-4), ui-serif, Georgia, serif; }`}</style>
         {children}
         <Analytics />
       </body>

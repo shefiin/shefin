@@ -1,20 +1,11 @@
 'use client';
 
-import React, { useState, useEffect, useMemo, Suspense } from 'react';
+import React, { useState, useEffect, Suspense } from 'react';
 import Link from 'next/link';
-import { useSearchParams } from 'next/navigation';
 import {
   ArrowLeft,
   ArrowRight,
-  Clock,
-  Calendar,
-  Search,
-  FileText,
-  BookOpen,
-  Hash,
   PenLine,
-  Layers,
-  Sparkles
 } from 'lucide-react';
 import { verifyCurrentAuth, API_BASE_URL } from '../utils/auth';
 
@@ -34,17 +25,10 @@ interface BlogPost {
 const fallbackPosts: BlogPost[] = [];
 
 function WritingsList() {
-  const searchParams = useSearchParams();
-  const initialProjectFilter = searchParams.get('project') || '';
-
   const [posts, setPosts] = useState<BlogPost[]>(fallbackPosts);
   const [loading, setLoading] = useState(true);
-  const [searchQuery, setSearchQuery] = useState('');
-  const [selectedTab, setSelectedTab] = useState<'all' | 'projects' | 'standalone'>('all');
-  const [selectedProject, setSelectedProject] = useState<string>(initialProjectFilter);
   const [isAdmin, setIsAdmin] = useState(false);
 
-  // Check admin session
   useEffect(() => {
     async function checkAuth() {
       const { authenticated, admin } = await verifyCurrentAuth();
@@ -55,7 +39,6 @@ function WritingsList() {
     checkAuth();
   }, []);
 
-  // Fetch posts from Express API
   useEffect(() => {
     async function fetchPosts() {
       try {
@@ -67,7 +50,7 @@ function WritingsList() {
           }
         }
       } catch (err) {
-        console.error('Using fallback posts:', err);
+        console.error('Failed to fetch posts:', err);
       } finally {
         setLoading(false);
       }
@@ -75,96 +58,17 @@ function WritingsList() {
     fetchPosts();
   }, []);
 
-  // Sync project filter from URL if changed
-  useEffect(() => {
-    if (initialProjectFilter) {
-      setSelectedProject(initialProjectFilter);
-      setSelectedTab('projects');
-    }
-  }, [initialProjectFilter]);
-
-  // Unique list of projects present in posts
-  const projectNames = useMemo(() => {
-    const names = new Set<string>();
-    posts.forEach((p) => {
-      if (p.project && p.project.trim()) {
-        names.add(p.project.trim());
-      }
-    });
-    return Array.from(names);
-  }, [posts]);
-
-  // Filter posts based on search, tab, and project filter
-  const filteredPosts = useMemo(() => {
-    return posts.filter((post) => {
-      // Search query filter
-      if (searchQuery.trim()) {
-        const q = searchQuery.toLowerCase();
-        const matchesTitle = post.title.toLowerCase().includes(q);
-        const matchesDesc = post.description.toLowerCase().includes(q);
-        const matchesProject = post.project ? post.project.toLowerCase().includes(q) : false;
-        const matchesTags = post.tags ? post.tags.some((t) => t.toLowerCase().includes(q)) : false;
-        if (!matchesTitle && !matchesDesc && !matchesProject && !matchesTags) {
-          return false;
-        }
-      }
-
-      // Tab filter
-      if (selectedTab === 'projects') {
-        if (!post.project || !post.project.trim()) return false;
-        if (selectedProject && post.project !== selectedProject) return false;
-      } else if (selectedTab === 'standalone') {
-        if (post.project && post.project.trim()) return false;
-      }
-
-      return true;
-    });
-  }, [posts, searchQuery, selectedTab, selectedProject]);
-
-  // Group filtered posts by project vs standalone
-  const { projectGroups, standalonePosts } = useMemo(() => {
-    const groups: Record<string, BlogPost[]> = {};
-    const standalone: BlogPost[] = [];
-
-    filteredPosts.forEach((post) => {
-      if (post.project && post.project.trim()) {
-        const projName = post.project.trim();
-        if (!groups[projName]) {
-          groups[projName] = [];
-        }
-        groups[projName].push(post);
-      } else {
-        standalone.push(post);
-      }
-    });
-
-    // Sort within each project group by seriesOrder or date
-    Object.keys(groups).forEach((key) => {
-      groups[key].sort((a, b) => {
-        if (a.seriesOrder && b.seriesOrder) {
-          return a.seriesOrder - b.seriesOrder;
-        }
-        return (a.seriesOrder || 999) - (b.seriesOrder || 999);
-      });
-    });
-
-    return { projectGroups: groups, standalonePosts: standalone };
-  }, [filteredPosts]);
-
-  const totalProjectsCount = projectNames.length;
-  const projectPostsCount = posts.filter((p) => p.project && p.project.trim()).length;
-  const standalonePostsCount = posts.filter((p) => !p.project || !p.project.trim()).length;
-
   return (
-    <div className="max-w-[620px] mx-auto">
+    <div className="max-w-[820px] mx-auto bg-white border border-neutral-200/80 shadow-[0_1px_4px_rgba(0,0,0,0.03)] px-6 py-8 sm:px-14 sm:py-12">
       {/* Top Navigation */}
       <div className="flex items-center justify-between mb-8 pb-4 border-b border-neutral-100">
         <Link
           href="/"
-          className="inline-flex items-center gap-1.5 text-xs text-neutral-500 hover:text-neutral-900 transition-colors group"
+          aria-label="Back to Portfolio"
+          title="Back to Portfolio"
+          className="inline-flex items-center justify-center w-7 h-7 rounded-md border border-neutral-200/80 bg-neutral-50/60 hover:bg-neutral-100/90 text-neutral-800 transition-colors group"
         >
-          <ArrowLeft className="w-3.5 h-3.5 group-hover:-translate-x-1 transition-transform" />
-          <span>Back to Portfolio</span>
+          <ArrowLeft className="w-3.5 h-3.5 group-hover:-translate-x-0.5 transition-transform" />
         </Link>
 
         {isAdmin ? (
@@ -180,250 +84,60 @@ function WritingsList() {
 
       {/* Header */}
       <header className="mb-8">
-        <h1 className="text-2xl sm:text-[26px] font-sans font-bold text-neutral-900 tracking-tight leading-snug mb-2">
-          Engineering Logs & Articles
+        <h1 className="text-[28px] sm:text-[34px] font-mono font-bold text-neutral-900 tracking-tight leading-snug mb-2">
+          WRITINGS
         </h1>
-        <p className="text-xs text-neutral-500 leading-relaxed">
-          Documenting real-world distributed architectures, project builds from conception to scale, and standalone engineering notes.
+        <p className="text-[13.5px] text-neutral-500 leading-relaxed">
+          Documenting my project journey, experiments and insights.
         </p>
       </header>
-
-      {/* Tabs & Search */}
-      <div className="space-y-3 mb-8">
-        {/* Filter Tabs */}
-        <div className="flex flex-wrap items-center gap-1.5 border-b border-neutral-200/80 pb-3">
-          <button
-            onClick={() => {
-              setSelectedTab('all');
-              setSelectedProject('');
-            }}
-            className={`px-3 py-1 rounded-lg text-xs transition ${selectedTab === 'all'
-              ? 'bg-neutral-900 text-white font-medium'
-              : 'bg-neutral-100/70 text-neutral-600 hover:bg-neutral-200/60'
-              }`}
-          >
-            All Writings ({posts.length})
-          </button>
-
-          <button
-            onClick={() => setSelectedTab('projects')}
-            className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-lg text-xs transition ${selectedTab === 'projects'
-              ? 'bg-neutral-900 text-white font-medium'
-              : 'bg-neutral-100/70 text-neutral-600 hover:bg-neutral-200/60'
-              }`}
-          >
-            <FileText className="w-3.5 h-3.5 text-amber-500" />
-            <span>Project Series ({projectPostsCount})</span>
-          </button>
-
-          <button
-            onClick={() => {
-              setSelectedTab('standalone');
-              setSelectedProject('');
-            }}
-            className={`px-3 py-1 rounded-lg text-xs transition ${selectedTab === 'standalone'
-              ? 'bg-neutral-900 text-white font-medium'
-              : 'bg-neutral-100/70 text-neutral-600 hover:bg-neutral-200/60'
-              }`}
-          >
-            Standalone Notes ({standalonePostsCount})
-          </button>
-        </div>
-
-        {/* Project Sub-Filter (when in Projects tab) */}
-        {selectedTab === 'projects' && totalProjectsCount > 0 && (
-          <div className="flex flex-wrap items-center gap-1.5 pt-1">
-            <span className="text-[11px] text-neutral-400 mr-1">Project:</span>
-            <button
-              onClick={() => setSelectedProject('')}
-              className={`px-2 py-0.5 rounded text-[11px] transition ${selectedProject === ''
-                ? 'bg-amber-100 text-amber-900 font-semibold border border-amber-300'
-                : 'bg-neutral-50 text-neutral-600 border border-neutral-200 hover:bg-neutral-100'
-                }`}
-            >
-              All Projects
-            </button>
-            {projectNames.map((name) => (
-              <button
-                key={name}
-                onClick={() => setSelectedProject(name)}
-                className={`px-2 py-0.5 rounded text-[11px] transition ${selectedProject === name
-                  ? 'bg-amber-100 text-amber-900 font-semibold border border-amber-300'
-                  : 'bg-neutral-50 text-neutral-600 border border-neutral-200 hover:bg-neutral-100'
-                  }`}
-              >
-                {name}
-              </button>
-            ))}
-          </div>
-        )}
-
-        {/* Search Bar */}
-        <div className="relative">
-          <Search className="w-3.5 h-3.5 text-neutral-400 absolute left-3 top-1/2 -translate-y-1/2" />
-          <input
-            type="text"
-            value={searchQuery}
-            onChange={(e) => setSearchQuery(e.target.value)}
-            placeholder="Search by title, topic (#tag), or project..."
-            className="w-full pl-8 pr-3 py-1.5 rounded-lg border border-neutral-200 bg-neutral-50/50 text-xs placeholder:text-neutral-400 focus:outline-none focus:border-neutral-400 transition"
-          />
-          {searchQuery && (
-            <button
-              onClick={() => setSearchQuery('')}
-              className="absolute right-2.5 top-1/2 -translate-y-1/2 text-neutral-400 hover:text-neutral-700 text-xs"
-            >
-              ×
-            </button>
-          )}
-        </div>
-      </div>
 
       {/* Main Content Area */}
       {loading ? (
         <div className="py-12 text-center text-xs text-neutral-400">
           Loading writings...
         </div>
-      ) : filteredPosts.length === 0 ? (
+      ) : posts.length === 0 ? (
         <div className="py-12 text-center border border-dashed border-neutral-200 rounded-xl p-8">
-          <p className="text-xs text-neutral-500 mb-2">No writings found matching your filters.</p>
-          <button
-            onClick={() => {
-              setSearchQuery('');
-              setSelectedTab('all');
-              setSelectedProject('');
-            }}
-            className="text-[11px] text-amber-700 hover:underline"
-          >
-            Clear all filters
-          </button>
+          <p className="text-xs text-neutral-500">No writings published yet.</p>
         </div>
       ) : (
-        <div className="space-y-10">
-          {/* SECTION: PROJECT SERIES GROUPS */}
-          {Object.keys(projectGroups).length > 0 && selectedTab !== 'standalone' && (
-            <div className="space-y-8">
-              {Object.entries(projectGroups).map(([projectName, groupPosts]) => (
-                <div key={projectName} className="space-y-3">
-                  {/* Project Series Header */}
-                  <div className="flex items-center justify-between gap-2 pb-1.5 border-b border-neutral-200">
-                    <div className="flex items-center gap-2">
-                      <FileText className="w-4 h-4 text-amber-600 shrink-0" />
-                      <h2 className="text-xs font-semibold text-neutral-900 tracking-tight">
-                        {projectName}
-                      </h2>
-                    </div>
-                    <span className="text-[10.5px] text-neutral-400">
-                      {groupPosts.length} {groupPosts.length === 1 ? 'article' : 'articles'} in series
+        <div className="space-y-3">
+          {posts.map((post) => (
+            <Link
+              key={post._id || post.slug}
+              href={`/writing/${post.slug}`}
+              className="group block border border-neutral-200 rounded-xl p-4 bg-white hover:border-neutral-300 transition-all"
+            >
+              <div className="flex items-center justify-between gap-2 mb-1">
+                <div className="flex items-center gap-2 text-[12px] text-neutral-400">
+                  <span>{post.date}</span>
+                </div>
+                <ArrowRight className="w-3.5 h-3.5 text-neutral-300 group-hover:text-amber-600 group-hover:translate-x-0.5 transition" />
+              </div>
+
+              <h3 className="text-[18px] font-serif font-semibold text-neutral-900 group-hover:text-amber-700 transition leading-snug mb-1">
+                {post.title}
+              </h3>
+
+              <p className="text-[15.5px] font-serif text-neutral-500 leading-relaxed line-clamp-2">
+                {post.description}
+              </p>
+
+              {post.tags && post.tags.length > 0 && (
+                <div className="flex flex-wrap gap-1 mt-2">
+                  {post.tags.map((t) => (
+                    <span
+                      key={t}
+                      className="text-[11px] px-1.5 py-[1px] rounded bg-neutral-100 text-neutral-600 border border-neutral-200/50"
+                    >
+                      #{t}
                     </span>
-                  </div>
-
-                  {/* Articles in this project series */}
-                  <div className="space-y-3">
-                    {groupPosts.map((post) => (
-                      <Link
-                        key={post._id || post.slug}
-                        href={`/writing/${post.slug}`}
-                        className="group block border border-neutral-200 rounded-xl p-4 bg-white hover:border-neutral-300 transition-all"
-                      >
-                        <div className="flex items-center justify-between gap-2 mb-1">
-                          <div className="flex items-center gap-2 text-[10.5px] text-neutral-400">
-                            {post.seriesOrder ? (
-                              <span className="px-1.5 py-0.2 rounded bg-amber-100/90 text-amber-900 font-semibold border border-amber-200/60 text-[10px]">
-                                #{post.seriesOrder}
-                              </span>
-                            ) : null}
-                            <span>{post.date}</span>
-                            <span>•</span>
-                            <span>{post.readTime}</span>
-                          </div>
-                          <ArrowRight className="w-3.5 h-3.5 text-neutral-300 group-hover:text-amber-600 group-hover:translate-x-0.5 transition" />
-                        </div>
-
-                        <h3 className="text-xs font-semibold text-neutral-900 group-hover:text-amber-700 transition leading-snug mb-1">
-                          {post.title}
-                        </h3>
-
-                        <p className="text-[11.5px] text-neutral-500 leading-relaxed line-clamp-2">
-                          {post.description}
-                        </p>
-
-                        {post.tags && post.tags.length > 0 && (
-                          <div className="flex flex-wrap gap-1 mt-2">
-                            {post.tags.map((t) => (
-                              <span
-                                key={t}
-                                className="text-[9.5px] px-1.5 py-[1px] rounded bg-neutral-100 text-neutral-600 border border-neutral-200/50"
-                              >
-                                #{t}
-                              </span>
-                            ))}
-                          </div>
-                        )}
-                      </Link>
-                    ))}
-                  </div>
+                  ))}
                 </div>
-              ))}
-            </div>
-          )}
-
-          {/* SECTION: STANDALONE WRITINGS */}
-          {standalonePosts.length > 0 && selectedTab !== 'projects' && (
-            <div className="space-y-3">
-              <div className="flex items-center justify-between gap-2 pb-1.5 border-b border-neutral-200">
-                <div className="flex items-center gap-2">
-                  <BookOpen className="w-3.5 h-3.5 text-neutral-500" />
-                  <h2 className="text-xs font-semibold text-neutral-900 uppercase tracking-widest text-[11px]">
-                    STANDALONE & GENERAL WRITINGS
-                  </h2>
-                </div>
-                <span className="text-[10.5px] text-neutral-400">
-                  {standalonePosts.length} {standalonePosts.length === 1 ? 'article' : 'articles'}
-                </span>
-              </div>
-
-              <div className="space-y-3">
-                {standalonePosts.map((post) => (
-                  <Link
-                    key={post._id || post.slug}
-                    href={`/writing/${post.slug}`}
-                    className="group block border border-neutral-200 rounded-xl p-4 bg-white hover:border-neutral-300 transition-all"
-                  >
-                    <div className="flex items-center justify-between gap-2 mb-1">
-                      <div className="flex items-center gap-2 text-[10.5px] text-neutral-400">
-                        <span>{post.date}</span>
-                        <span>•</span>
-                        <span>{post.readTime}</span>
-                      </div>
-                      <ArrowRight className="w-3.5 h-3.5 text-neutral-300 group-hover:text-amber-600 group-hover:translate-x-0.5 transition" />
-                    </div>
-
-                    <h3 className="text-xs font-semibold text-neutral-900 group-hover:text-amber-700 transition leading-snug mb-1">
-                      {post.title}
-                    </h3>
-
-                    <p className="text-[11.5px] text-neutral-500 leading-relaxed line-clamp-2">
-                      {post.description}
-                    </p>
-
-                    {post.tags && post.tags.length > 0 && (
-                      <div className="flex flex-wrap gap-1 mt-2">
-                        {post.tags.map((t) => (
-                          <span
-                            key={t}
-                            className="text-[9.5px] px-1.5 py-[1px] rounded bg-neutral-100 text-neutral-600 border border-neutral-200/50"
-                          >
-                            #{t}
-                          </span>
-                        ))}
-                      </div>
-                    )}
-                  </Link>
-                ))}
-              </div>
-            </div>
-          )}
+              )}
+            </Link>
+          ))}
         </div>
       )}
     </div>
@@ -432,11 +146,10 @@ function WritingsList() {
 
 export default function WritingIndexPage() {
   return (
-    <main className="min-h-screen bg-white text-neutral-900 font-mono py-16 px-6 sm:px-8 selection:bg-amber-100">
-      <Suspense fallback={<div className="max-w-[620px] mx-auto font-mono text-xs text-neutral-400">Loading writings...</div>}>
+    <main className="min-h-screen bg-[#f5f5f3] text-neutral-900 font-mono py-8 sm:py-14 px-3 sm:px-6 selection:bg-amber-100">
+      <Suspense fallback={<div className="max-w-[820px] mx-auto bg-white border border-neutral-200/80 px-6 py-8 sm:px-14 sm:py-12 font-mono text-xs text-neutral-400">Loading writings...</div>}>
         <WritingsList />
       </Suspense>
     </main>
   );
 }
-

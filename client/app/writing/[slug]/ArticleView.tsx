@@ -2,6 +2,7 @@
 
 import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
+import { useRouter } from 'next/navigation';
 import { ArrowLeft, Clock, Calendar, Hash, FileText, Home, X, ZoomIn } from 'lucide-react';
 import DOMPurify from 'isomorphic-dompurify';
 import { API_BASE_URL } from '../../utils/auth';
@@ -228,10 +229,26 @@ function MarkdownBody({ content, onOpenImage }: { content: string; onOpenImage?:
       continue;
     }
 
+    // Horizontal rule
+    if (line.trim() === '---' || line.trim() === '***') {
+      elements.push(<hr key={`hr-${i}`} className="border-neutral-200/70 my-8" />);
+      continue;
+    }
+
+    // Blockquote
+    if (line.startsWith('> ')) {
+      elements.push(
+        <blockquote key={`quote-${i}`} className="bg-[#f4f4f2] border-l-[3px] border-neutral-900 px-5 py-3.5 my-6 font-serif italic text-[18px] text-neutral-800 leading-relaxed">
+          {formatInlineText(line.substring(2))}
+        </blockquote>
+      );
+      continue;
+    }
+
     // Heading 3
     if (line.startsWith('### ')) {
       elements.push(
-        <h3 key={`h3-${i}`} className="text-[17px] font-sans font-bold text-neutral-900 tracking-tight mt-8 mb-2.5">
+        <h3 key={`h3-${i}`} className="text-[22px] font-serif font-bold text-neutral-900 tracking-tight mt-8 mb-2.5">
           {line.replace('### ', '')}
         </h3>
       );
@@ -241,7 +258,7 @@ function MarkdownBody({ content, onOpenImage }: { content: string; onOpenImage?:
     // Heading 2
     if (line.startsWith('## ')) {
       elements.push(
-        <h2 key={`h2-${i}`} className="text-xl font-sans font-bold text-neutral-900 tracking-tight mt-9 mb-3">
+        <h2 key={`h2-${i}`} className="text-[26px] font-serif font-bold text-neutral-900 tracking-tight mt-9 mb-3">
           {line.replace('## ', '')}
         </h2>
       );
@@ -351,7 +368,7 @@ function MarkdownBody({ content, onOpenImage }: { content: string; onOpenImage?:
     // Bullet list item
     if (line.startsWith('- ') || line.startsWith('* ')) {
       elements.push(
-        <li key={`li-${i}`} className="text-[15px] font-sans text-neutral-700 leading-[1.7] ml-4 list-disc mb-1.5">
+        <li key={`li-${i}`} className="text-[19px] font-serif text-neutral-800 leading-[1.7] ml-4 list-disc mb-1.5">
           {formatInlineText(line.substring(2))}
         </li>
       );
@@ -362,7 +379,7 @@ function MarkdownBody({ content, onOpenImage }: { content: string; onOpenImage?:
     const numMatch = line.match(/^(\d+)\.\s+(.*)/);
     if (numMatch) {
       elements.push(
-        <div key={`num-${i}`} className="text-[15px] font-sans text-neutral-700 leading-[1.7] ml-2 mb-2 flex items-start gap-2">
+        <div key={`num-${i}`} className="text-[19px] font-serif text-neutral-800 leading-[1.7] ml-2 mb-2 flex items-start gap-2">
           <span className="font-mono text-neutral-400 shrink-0">{numMatch[1]}.</span>
           <div>{formatInlineText(numMatch[2])}</div>
         </div>
@@ -377,7 +394,7 @@ function MarkdownBody({ content, onOpenImage }: { content: string; onOpenImage?:
 
     // Paragraph
     elements.push(
-      <p key={`p-${i}`} className="text-[15.5px] font-sans text-neutral-700 leading-[1.75] mb-4">
+      <p key={`p-${i}`} className="text-[20px] font-serif text-neutral-800 leading-[1.75] mb-4">
         {formatInlineText(line)}
       </p>
     );
@@ -387,6 +404,7 @@ function MarkdownBody({ content, onOpenImage }: { content: string; onOpenImage?:
 }
 
 export default function ArticleView({ slug }: { slug: string }) {
+  const router = useRouter();
   const [post, setPost] = useState<BlogPostData | null>(null);
   const [loading, setLoading] = useState(true);
   const [lightboxImage, setLightboxImage] = useState<{ src: string; caption?: string } | null>(null);
@@ -405,8 +423,8 @@ export default function ArticleView({ slug }: { slug: string }) {
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-white text-neutral-900 font-mono py-16 px-6 sm:px-8">
-        <main className="max-w-[620px] mx-auto text-xs text-neutral-400">
+      <div className="min-h-screen bg-[#f5f5f3] text-neutral-900 font-mono py-8 sm:py-14 px-3 sm:px-6">
+        <main className="max-w-[820px] mx-auto bg-white border border-neutral-200/80 shadow-[0_1px_4px_rgba(0,0,0,0.03)] px-6 py-8 sm:px-14 sm:py-12 text-xs text-neutral-400">
           Loading...
         </main>
       </div>
@@ -415,8 +433,8 @@ export default function ArticleView({ slug }: { slug: string }) {
 
   if (!post) {
     return (
-      <div className="min-h-screen bg-white text-neutral-900 font-mono py-16 px-6 sm:px-8">
-        <main className="max-w-[620px] mx-auto">
+      <div className="min-h-screen bg-[#f5f5f3] text-neutral-900 font-mono py-8 sm:py-14 px-3 sm:px-6">
+        <main className="max-w-[820px] mx-auto bg-white border border-neutral-200/80 shadow-[0_1px_4px_rgba(0,0,0,0.03)] px-6 py-8 sm:px-14 sm:py-12">
           <Link
             href="/writing"
             className="inline-flex items-center gap-1.5 text-xs font-mono text-neutral-400 hover:text-neutral-900 transition-colors mb-8"
@@ -431,63 +449,62 @@ export default function ArticleView({ slug }: { slug: string }) {
   }
 
   return (
-    <div className="min-h-screen bg-white text-neutral-900 font-mono py-16 px-6 sm:px-8 selection:bg-amber-100">
-      <main className="max-w-[620px] mx-auto">
+    <div className="min-h-screen bg-[#f5f5f3] text-neutral-900 font-mono py-8 sm:py-14 px-3 sm:px-6 selection:bg-amber-100">
+      <main className="max-w-[820px] mx-auto bg-white border border-neutral-200/80 shadow-[0_1px_4px_rgba(0,0,0,0.03)] px-6 py-8 sm:px-14 sm:py-12">
         {/* Navigation back */}
         <div className="flex items-center justify-between mb-8 pb-4 border-b border-neutral-100">
-          <Link
-            href="/writing"
-            className="inline-flex items-center gap-1.5 text-xs font-mono text-neutral-400 hover:text-neutral-900 transition-colors group"
+          <button
+            type="button"
+            onClick={() => {
+              if (window.history.length > 1) {
+                router.back();
+              } else {
+                router.push('/writing');
+              }
+            }}
+            aria-label="Go back"
+            title="Go back"
+            className="inline-flex items-center justify-center w-7 h-7 rounded-md border border-neutral-200/80 bg-neutral-50/60 hover:bg-neutral-100/90 text-neutral-800 transition-colors group cursor-pointer"
           >
-            <ArrowLeft className="w-3.5 h-3.5 group-hover:-translate-x-1 transition-transform" />
-            <span>All Writings</span>
-          </Link>
+            <ArrowLeft className="w-3.5 h-3.5 group-hover:-translate-x-0.5 transition-transform" />
+          </button>
 
-          <Link
-            href="/"
-            aria-label="Portfolio Home"
-            title="Portfolio Home"
-            className="w-7 h-7 rounded-lg text-neutral-400 hover:text-neutral-900 hover:bg-neutral-100 flex items-center justify-center transition"
-          >
-            <Home className="w-4 h-4" />
-          </Link>
+          <div className="flex items-center gap-1.5">
+            <Link
+              href="/writing"
+              className="inline-flex items-center gap-1 px-1.5 py-[1px] rounded-md border border-neutral-200/80 bg-neutral-50/60 hover:bg-neutral-100/90 text-[11px] font-mono text-neutral-800 transition-colors"
+            >
+              <FileText className="w-3 h-3 text-neutral-600" />
+              <span>All</span>
+            </Link>
+
+            <Link
+              href="/"
+              aria-label="Portfolio Home"
+              title="Portfolio Home"
+              className="inline-flex items-center gap-1 px-1.5 py-[1px] rounded-md border border-neutral-200/80 bg-neutral-50/60 hover:bg-neutral-100/90 text-[11px] font-mono text-neutral-800 transition-colors"
+            >
+              <Home className="w-3 h-3 text-neutral-600" />
+              <span>Home</span>
+            </Link>
+          </div>
         </div>
 
         {/* Article Header */}
         <header className="mb-6">
-          {post.project && (
-            <div className="mb-3.5 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-amber-50/90 border border-amber-200/70 text-[11px] font-mono text-amber-900">
-              <FileText className="w-3.5 h-3.5 text-amber-600 shrink-0" />
-              <span>
-                Part of series:{' '}
-                <Link
-                  href={`/writing?project=${encodeURIComponent(post.project)}`}
-                  className="font-semibold underline underline-offset-2 hover:text-amber-950"
-                >
-                  {post.project}
-                </Link>
-                {post.seriesOrder ? ` #${post.seriesOrder}` : ''}
-              </span>
-            </div>
-          )}
 
           <div className="flex items-center gap-2 text-[11px] font-mono text-neutral-400 mb-2.5">
             <span className="inline-flex items-center gap-1">
               <Calendar className="w-3 h-3 text-neutral-400" />
               {post.date}
             </span>
-            <span>•</span>
-            <span className="inline-flex items-center gap-1">
-              <Clock className="w-3 h-3 text-neutral-400" />
-              {post.readTime}
-            </span>
           </div>
 
-          <h1 className="text-2xl sm:text-[28px] font-sans font-bold text-neutral-900 tracking-tight leading-snug mb-3">
+          <h1 className="text-[32px] sm:text-[38px] font-serif font-bold text-neutral-900 tracking-tight leading-snug mb-3">
             {post.title}
           </h1>
 
-          <p className="text-[14.5px] font-mono text-neutral-500 leading-relaxed mb-4">
+          <p className="text-[17px] font-serif italic text-neutral-500 leading-relaxed mb-4">
             {post.description}
           </p>
 
@@ -512,7 +529,7 @@ export default function ArticleView({ slug }: { slug: string }) {
         <article>
           {post.content && post.content.trim().startsWith('<') ? (
             <div
-              className="article-body prose-custom text-[15.5px] font-sans text-neutral-800 leading-relaxed"
+              className="article-body prose-custom text-[20px] font-serif text-neutral-800 leading-relaxed"
               dangerouslySetInnerHTML={{ __html: DOMPurify.sanitize(post.content) }}
             />
           ) : (

@@ -285,7 +285,7 @@ export default function Home() {
         </div>
 
         {/* Greeting & Name */}
-        <h1 className="text-[26px] font-sans font-bold tracking-tight text-neutral-900 mb-2.5 leading-tight flex items-baseline gap-1.5 flex-wrap">
+        <h1 className="text-[29px] font-sans font-bold tracking-tight text-neutral-900 mb-2.5 leading-tight flex items-baseline gap-1.5 flex-wrap">
           <span>Hey, I&apos;m</span>
           <span className="text-[#d97706] border-b-2 border-[#f59e0b] pb-0.5">
             {(profile.highlightWord || 'Shefin').replace(/!+$/, '')}
@@ -293,10 +293,10 @@ export default function Home() {
         </h1>
 
         <div className="mb-6 space-y-1 font-mono">
-          <p className="text-xs font-medium text-neutral-800">
+          <p className="text-[13.5px] font-medium text-neutral-800">
             Software engineer
           </p>
-          <p className="text-[11.5px] text-neutral-500 flex flex-col sm:flex-row sm:items-center sm:gap-1.5">
+          <p className="text-[13px] text-neutral-500 flex flex-col sm:flex-row sm:items-center sm:gap-1.5">
             <span>Building, breaking, and writing about it</span>
             <span className="hidden sm:inline">·</span>
             <span>Open to my first role</span>
@@ -305,7 +305,7 @@ export default function Home() {
 
         {/* FIND ME ON (Directly after Hey Shefin) */}
         <section className="mb-9">
-          {/* <h2 className="text-[11px] font-mono uppercase tracking-widest text-neutral-400 font-medium mb-2.5">
+          {/* <h2 className="text-[12.5px] font-mono uppercase tracking-widest text-neutral-400 font-medium mb-2.5">
             FIND ME ON
           </h2> */}
           <div className="flex flex-wrap items-center gap-1.5">
@@ -317,9 +317,9 @@ export default function Home() {
                   href={item.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 px-1.5 py-[1.5px] rounded-lg border border-neutral-200/80 bg-neutral-50/60 hover:bg-neutral-100/90 text-[12px] font-mono text-neutral-800 transition-colors shrink-0"
+                  className="inline-flex items-center gap-1 px-1.5 py-[1px] rounded-md border border-neutral-200/80 bg-neutral-50/60 hover:bg-neutral-100/90 text-[11px] font-mono text-neutral-800 transition-colors shrink-0"
                 >
-                  <SocialIcon platform={item.platform} className="w-3.5 h-3.5" />
+                  <SocialIcon platform={item.platform} className="w-3 h-3" />
                   <span>{item.platform}</span>
                 </a>
               ))}
@@ -327,9 +327,9 @@ export default function Home() {
               href={profile.resumeUrl || profile.cvUrl || '/resume.pdf'}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 px-1.5 py-[1.5px] rounded-lg border border-neutral-200/80 bg-neutral-50/60 hover:bg-neutral-100/90 text-[12px] font-mono text-neutral-800 transition-colors shrink-0"
+              className="inline-flex items-center gap-1 px-1.5 py-[1px] rounded-md border border-neutral-200/80 bg-neutral-50/60 hover:bg-neutral-100/90 text-[11px] font-mono text-neutral-800 transition-colors shrink-0"
             >
-              <FileText className="w-3.5 h-3.5 text-neutral-700" />
+              <FileText className="w-3 h-3 text-neutral-700" />
               <span>Resume</span>
             </a>
           </div>
@@ -337,7 +337,7 @@ export default function Home() {
 
         {/* SECTION 1: PROJECTS */}
         <section className="mb-12">
-          <h2 className="text-[11px] font-mono uppercase tracking-widest text-neutral-400 font-medium mb-3">
+          <h2 className="text-[12.5px] font-mono uppercase tracking-widest text-neutral-400 font-medium mb-3">
             PROJECTS
           </h2>
 
@@ -350,12 +350,12 @@ export default function Home() {
                 {/* Title & Source Code Link Below */}
                 <div>
                   <div className="flex items-center gap-2 flex-wrap">
-                    <h3 className="text-[13.5px] font-mono font-semibold text-neutral-900">
+                    <h3 className="text-[15px] font-mono font-semibold text-neutral-900">
                       {project.title}
                     </h3>
                     {project.status && (
-                      <span className="inline-flex items-center gap-1.5 text-[10px] font-mono px-2 py-[1px] rounded-full bg-amber-50 text-amber-800 border border-amber-200/70">
-                        <span className="w-1.5 h-1.5 rounded-full bg-amber-500 animate-pulse" />
+                      <span className="inline-flex items-center gap-1 text-[9px] leading-none font-mono px-1.5 py-[2px] rounded-full bg-amber-50 text-amber-800 border border-amber-200/70">
+                        <span className="w-1 h-1 rounded-full bg-amber-500 animate-pulse" />
                         {project.status}
                       </span>
                     )}
@@ -367,7 +367,7 @@ export default function Home() {
                         href={project.sourceCode}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="text-neutral-500 hover:text-neutral-900 text-[11.5px] font-mono transition underline underline-offset-2 decoration-neutral-300 hover:decoration-neutral-600 inline-flex items-center gap-0.5"
+                        className="text-neutral-500 hover:text-neutral-900 text-[13px] font-mono transition underline underline-offset-2 decoration-neutral-300 hover:decoration-neutral-600 inline-flex items-center gap-0.5"
                       >
                         <span>source code: {project.sourceCode}</span>
                         <ArrowUpRight className="w-3 h-3 text-neutral-400 inline" />
@@ -393,7 +393,7 @@ export default function Home() {
                 {/* Bullet Points */}
                 {project.bullets && project.bullets.length > 0 && (
                   <div className="pt-1.5">
-                    <ul className="space-y-2 text-[12px] font-mono text-neutral-700 leading-relaxed">
+                    <ul className="space-y-2 text-[13.5px] font-mono text-neutral-700 leading-relaxed">
                       {project.bullets.map((bullet, bIdx) => (
                         <li key={bIdx} className="flex items-start gap-2">
                           <span className="text-amber-500 font-bold select-none shrink-0 leading-5">▹</span>
@@ -410,7 +410,7 @@ export default function Home() {
 
         {/* SECTION 2: WRITING */}
         <section className="mb-12">
-          <h2 className="text-[11px] font-mono uppercase tracking-widest text-neutral-400 font-medium mb-3">
+          <h2 className="text-[12.5px] font-mono uppercase tracking-widest text-neutral-400 font-medium mb-3">
             WRITING
           </h2>
 
@@ -429,19 +429,17 @@ export default function Home() {
                   className="group block border border-neutral-200 rounded-xl p-4 bg-white hover:border-neutral-300 transition-all"
                 >
                   <div className="flex items-center justify-between gap-2 mb-1.5">
-                    <div className="flex items-center gap-2 text-[10.5px] font-mono text-neutral-400">
+                    <div className="flex items-center gap-2 text-[12px] font-mono text-neutral-400">
                       <span>{post.date}</span>
-                      <span>•</span>
-                      <span>{post.readTime}</span>
                     </div>
                     <ArrowRight className="w-3.5 h-3.5 text-neutral-300 group-hover:text-neutral-800 group-hover:translate-x-0.5 transition" />
                   </div>
 
-                  <h3 className="text-xs font-mono font-semibold text-neutral-900 group-hover:text-amber-700 transition leading-snug mb-1">
+                  <h3 className="text-[18.5px] font-serif font-semibold text-neutral-900 group-hover:text-amber-700 transition leading-snug mb-1">
                     {post.title}
                   </h3>
 
-                  <p className="text-[11.5px] font-mono text-neutral-500 leading-relaxed">
+                  <p className="text-[14px] font-serif text-neutral-500 leading-relaxed">
                     {post.description}
                   </p>
 
@@ -450,7 +448,7 @@ export default function Home() {
                       {post.tags.map((tag) => (
                         <span
                           key={tag}
-                          className="text-[10px] font-mono px-1.5 py-[1px] leading-tight rounded bg-neutral-100/70 text-neutral-600 border border-neutral-200/50"
+                          className="text-[11px] font-mono px-1.5 py-[1px] leading-tight rounded bg-neutral-100/70 text-neutral-600 border border-neutral-200/50"
                         >
                           #{tag}
                         </span>
@@ -465,7 +463,7 @@ export default function Home() {
           <div className="mt-4 pt-3 border-t border-neutral-100 flex items-center justify-between">
             <Link
               href="/writing"
-              className="inline-flex items-center gap-1.5 text-xs font-mono text-neutral-600 hover:text-neutral-900 border-b border-neutral-300 hover:border-neutral-900 pb-0.5 transition group"
+              className="inline-flex items-center gap-1.5 text-[13.5px] font-mono text-neutral-600 hover:text-neutral-900 border-b border-neutral-300 hover:border-neutral-900 pb-0.5 transition group"
             >
               <span>View all writings & project series ({posts.length})</span>
               <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
@@ -476,10 +474,10 @@ export default function Home() {
         {/* SECTION 3: WORK */}
         <section className="mb-12">
           <div className="mb-4">
-            <h2 className="text-[11px] font-mono uppercase tracking-widest text-neutral-400 font-medium mb-1">
+            <h2 className="text-[12.5px] font-mono uppercase tracking-widest text-neutral-400 font-medium mb-1">
               WORK
             </h2>
-            <p className="text-xs font-mono text-neutral-600 font-medium">
+            <p className="text-[13.5px] font-mono text-neutral-600 font-medium">
               Freelance Software Developer · 2026 Mar - Oct
             </p>
           </div>
@@ -489,12 +487,12 @@ export default function Home() {
             <div>
               <div className="flex items-center justify-between gap-2 mb-1">
                 <div className="flex items-baseline gap-2.5">
-                  <span className="text-xs font-mono font-semibold text-neutral-900">
+                  <span className="text-[13.5px] font-mono font-semibold text-neutral-900">
                     Enlearn Academy
                   </span>
                   <Link
                     href="/work/enlearn-academy"
-                    className="text-[11px] font-mono text-neutral-600 hover:text-neutral-900 underline underline-offset-2 decoration-neutral-300 hover:decoration-neutral-900 transition"
+                    className="text-[12.5px] font-mono text-neutral-600 hover:text-neutral-900 underline underline-offset-2 decoration-neutral-300 hover:decoration-neutral-900 transition"
                   >
                     Read case study
                   </Link>
@@ -503,13 +501,13 @@ export default function Home() {
                   href="https://enlearnacademy.com/"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-0.5 text-[11px] font-mono text-neutral-500 hover:text-amber-700 transition shrink-0"
+                  className="inline-flex items-center gap-0.5 text-[12.5px] font-mono text-neutral-500 hover:text-amber-700 transition shrink-0"
                 >
                   <span>View live</span>
                   <ArrowUpRight className="w-3 h-3" />
                 </a>
               </div>
-              <p className="text-[11.5px] font-mono text-neutral-500 leading-relaxed">
+              <p className="text-[13px] font-mono text-neutral-500 leading-relaxed">
                 Lead generation platform, admin panel with lead collection, custom mini CRM &amp; CMS — layered repository architecture, outbox workers &amp; Redis caching.
               </p>
             </div>
@@ -518,12 +516,12 @@ export default function Home() {
             <div>
               <div className="flex items-center justify-between gap-2 mb-1">
                 <div className="flex items-baseline gap-2.5">
-                  <span className="text-xs font-mono font-semibold text-neutral-900">
+                  <span className="text-[13.5px] font-mono font-semibold text-neutral-900">
                     Yox Fashion
                   </span>
                   <Link
                     href="/work/yox-fashion"
-                    className="text-[11px] font-mono text-neutral-600 hover:text-neutral-900 underline underline-offset-2 decoration-neutral-300 hover:decoration-neutral-900 transition"
+                    className="text-[12.5px] font-mono text-neutral-600 hover:text-neutral-900 underline underline-offset-2 decoration-neutral-300 hover:decoration-neutral-900 transition"
                   >
                     Read case study
                   </Link>
@@ -532,23 +530,23 @@ export default function Home() {
                   href="http://yoxfashion.com/"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-0.5 text-[11px] font-mono text-neutral-500 hover:text-amber-700 transition shrink-0"
+                  className="inline-flex items-center gap-0.5 text-[12.5px] font-mono text-neutral-500 hover:text-amber-700 transition shrink-0"
                 >
                   <span>View live</span>
                   <ArrowUpRight className="w-3 h-3" />
                 </a>
               </div>
-              <p className="text-[11.5px] font-mono text-neutral-500 leading-relaxed">
+              <p className="text-[13px] font-mono text-neutral-500 leading-relaxed">
                 Team Project - e-commerce platform with Clean Architecture, atomic inventory reservation, idempotent Razorpay webhooks &amp; granular RBAC.
               </p>
             </div>
 
             {/* Landing Pages */}
             <div className="pt-1">
-              <div className="text-[10.5px] font-mono uppercase tracking-wider text-neutral-400 mb-2">
+              <div className="text-[12px] font-mono uppercase tracking-wider text-neutral-400 mb-2">
                 Landing Pages
               </div>
-              <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-xs font-mono">
+              <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-[13.5px] font-mono">
                 <a
                   href="https://arbolfurniture.com/"
                   target="_blank"
@@ -583,7 +581,7 @@ export default function Home() {
 
         {/* SECTION 4: TECH STACK */}
         <section className="mb-12">
-          <h2 className="text-[11px] font-mono uppercase tracking-widest text-neutral-400 font-medium mb-3">
+          <h2 className="text-[12.5px] font-mono uppercase tracking-widest text-neutral-400 font-medium mb-3">
             TECH STACK
           </h2>
 
@@ -591,7 +589,7 @@ export default function Home() {
             {techStack.map((tech) => (
               <div
                 key={tech.name}
-                className="inline-flex items-center gap-1.5 px-2.5 py-[2px] leading-tight rounded-md border border-neutral-200/80 bg-neutral-50/60 hover:bg-neutral-100/90 text-[11.5px] font-mono text-neutral-800 transition-colors"
+                className="inline-flex items-center gap-1.5 px-2.5 py-[2px] leading-tight rounded-md border border-neutral-200/80 bg-neutral-50/60 hover:bg-neutral-100/90 text-[13px] font-mono text-neutral-800 transition-colors"
               >
                 <TechIcon name={tech.iconKey || tech.name} className="w-3.5 h-3.5" />
                 <span>{tech.name}</span>
@@ -602,10 +600,10 @@ export default function Home() {
 
         {/* SECTION 4: GET IN TOUCH */}
         <section className="mb-14">
-          <h2 className="text-[11px] font-mono uppercase tracking-widest text-neutral-400 font-medium mb-3">
+          <h2 className="text-[12.5px] font-mono uppercase tracking-widest text-neutral-400 font-medium mb-3">
             GET IN TOUCH
           </h2>
-          <div className="space-y-1 text-xs font-mono text-neutral-700">
+          <div className="space-y-1 text-[13.5px] font-mono text-neutral-700">
             <p>
               Connect via{' '}
               <a

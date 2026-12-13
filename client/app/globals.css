@@ -80,11 +80,12 @@ body {
 }
 
 .prose-custom blockquote {
-  border-left: 3px solid #f59e0b;
-  padding-left: 1rem;
+  border-left: 3px solid #171717;
+  background-color: #f4f4f2;
+  padding: 0.9rem 1.25rem;
   font-style: italic;
-  color: #4b5563;
-  margin: 1.25rem 0;
+  color: #262626;
+  margin: 1.5rem 0;
 }
 
 .prose-custom code:not(pre code),
