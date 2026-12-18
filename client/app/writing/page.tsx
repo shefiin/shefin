@@ -116,7 +116,7 @@ function WritingsList() {
                 <ArrowRight className="w-3.5 h-3.5 text-neutral-300 group-hover:text-amber-600 group-hover:translate-x-0.5 transition" />
               </div>
 
-              <h3 className="text-[15px] sm:text-[18px] font-serif font-semibold text-neutral-900 group-hover:text-amber-700 transition leading-snug mb-1">
+              <h3 className="text-[15px] sm:text-[18px] font-serif font-semibold text-[#b45309] leading-snug mb-1">
                 {post.title}
               </h3>
 
