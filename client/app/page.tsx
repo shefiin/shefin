@@ -1,13 +1,13 @@
 'use client';
 
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { TechIcon } from './components/TechIcons';
 import { SocialIcon } from './components/SocialIcons';
 import { AdminDrawer } from './components/AdminDrawer';
 import { verifyCurrentAuth, API_BASE_URL } from './utils/auth';
-import { ArrowUpRight, ArrowRight, PenLine, User, FileText } from 'lucide-react';
+import { ArrowUpRight, ArrowRight, PenLine, BookOpen, User, FileText, ChevronDown, Globe } from 'lucide-react';
 
 interface Project {
   _id?: string;
@@ -141,6 +141,22 @@ export default function Home() {
   const [isMongoLive, setIsMongoLive] = useState(false);
   const [isAdminLoggedIn, setIsAdminLoggedIn] = useState(false);
   const [adminMenuOpen, setAdminMenuOpen] = useState(false);
+  const [socialsMenuHovered, setSocialsMenuHovered] = useState(false);
+  const [socialsClickState, setSocialsClickState] = useState<boolean | null>(null);
+  const socialsMenuOpen = socialsClickState ?? socialsMenuHovered;
+  const socialsMenuRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const closeOnOutsideInteraction = (event: PointerEvent) => {
+      if (socialsMenuRef.current && !socialsMenuRef.current.contains(event.target as Node)) {
+        setSocialsMenuHovered(false);
+        setSocialsClickState(null);
+      }
+    };
+
+    document.addEventListener('pointerdown', closeOnOutsideInteraction);
+    return () => document.removeEventListener('pointerdown', closeOnOutsideInteraction);
+  }, []);
 
   const checkAdminAuth = async () => {
     try {
@@ -321,29 +337,61 @@ export default function Home() {
             FIND ME ON
           </h2> */}
           <div className="flex flex-wrap items-center gap-1.5">
-            {profile.socials
-              .filter((item) => !['email', 'gmail', 'mail'].includes(item.platform.toLowerCase()))
-              .map((item) => (
+            {(() => {
+              const github = profile.socials.find((item) => item.platform.toLowerCase() === 'github');
+              const socialPlatforms = ['LinkedIn', 'X', 'Medium', 'Substack', 'Bluesky'];
+              const buttonClass = 'inline-flex items-center gap-1 px-1.5 py-[1px] rounded-md border border-neutral-200/80 bg-neutral-50/60 hover:bg-neutral-100/90 text-[11px] font-mono text-neutral-800 transition-colors shrink-0';
+              return <>
+                <a href={github?.url || 'https://github.com/shefiin'} target="_blank" rel="noopener noreferrer" className={buttonClass}>
+                  <SocialIcon platform="GitHub" className="w-3 h-3" /><span>GitHub</span>
+                </a>
+                <Link href="/writing" className={buttonClass}>
+                  <BookOpen className="w-3 h-3 text-neutral-700" /><span>Blog</span>
+                </Link>
                 <a
-                  key={item.platform}
-                  href={item.url}
+                  href={profile.resumeUrl || profile.cvUrl || '/resume.pdf'}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1 px-1.5 py-[1px] rounded-md border border-neutral-200/80 bg-neutral-50/60 hover:bg-neutral-100/90 text-[11px] font-mono text-neutral-800 transition-colors shrink-0"
+                  className={buttonClass}
                 >
-                  <SocialIcon platform={item.platform} className="w-3 h-3" />
-                  <span>{item.platform}</span>
+                  <FileText className="w-3 h-3 text-neutral-700" /><span>Resume</span>
                 </a>
-              ))}
-            <a
-              href={profile.resumeUrl || profile.cvUrl || '/resume.pdf'}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-1 px-1.5 py-[1px] rounded-md border border-neutral-200/80 bg-neutral-50/60 hover:bg-neutral-100/90 text-[11px] font-mono text-neutral-800 transition-colors shrink-0"
-            >
-              <FileText className="w-3 h-3 text-neutral-700" />
-              <span>Resume</span>
-            </a>
+                <div
+                  ref={socialsMenuRef}
+                  className="relative"
+                  onMouseEnter={() => {
+                    setSocialsMenuHovered(true);
+                  }}
+                  onMouseLeave={() => {
+                    setSocialsMenuHovered(false);
+                    setSocialsClickState((state) => state === false ? null : state);
+                  }}
+                >
+                  <button
+                    type="button"
+                    aria-haspopup="true"
+                    aria-expanded={socialsMenuOpen}
+                    onClick={() => setSocialsClickState((state) => state === true ? false : true)}
+                    className={buttonClass}
+                  >
+                    <Globe className="w-3 h-3 text-neutral-700" /><span>Socials</span><ChevronDown className={`w-3 h-3 text-neutral-700 transition-transform ${socialsMenuOpen ? 'rotate-180' : ''}`} />
+                  </button>
+                  <div
+                    aria-hidden={!socialsMenuOpen}
+                    className={`absolute left-0 top-full z-20 flex min-w-full flex-col items-start gap-1.5 rounded-md border border-neutral-200/80 bg-white p-1.5 shadow-sm transition-all duration-150 ease-out ${socialsMenuOpen ? 'visible translate-y-0 opacity-100' : 'invisible -translate-y-1 opacity-0 pointer-events-none'}`}
+                    role="menu"
+                  >
+                      {socialPlatforms.map((platform) => {
+                        const item = profile.socials.find((social) => social.platform.toLowerCase() === platform.toLowerCase());
+                        if (!item) return null;
+                        return <a key={item.platform} href={item.url} target="_blank" rel="noopener noreferrer" role="menuitem" className={`${buttonClass} w-full`}>
+                          <SocialIcon platform={item.platform} className="w-3 h-3" /><span>{item.platform}</span>
+                        </a>;
+                      })}
+                  </div>
+                </div>
+              </>;
+            })()}
           </div>
         </section>
 
